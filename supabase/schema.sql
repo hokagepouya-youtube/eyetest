@@ -78,6 +78,9 @@ CREATE TABLE match_lineups (
 -- ALTER TABLE match_lineups ADD COLUMN IF NOT EXISTS goals int DEFAULT 0 NOT NULL;
 -- ALTER TABLE match_lineups ADD COLUMN IF NOT EXISTS assists int DEFAULT 0 NOT NULL;
 
+-- N/A rating support (run in Supabase SQL Editor to upgrade existing DB):
+-- ALTER TABLE player_ratings ADD COLUMN IF NOT EXISTS is_na boolean NOT NULL DEFAULT false;
+
 -- Player ratings (one per user per player per match)
 CREATE TABLE player_ratings (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -85,6 +88,7 @@ CREATE TABLE player_ratings (
   match_id uuid REFERENCES matches(id) ON DELETE CASCADE,
   player_id uuid REFERENCES players(id) ON DELETE CASCADE,
   rating numeric(3,1) CHECK (rating >= 1.0 AND rating <= 10.0),
+  is_na boolean NOT NULL DEFAULT false,
   created_at timestamptz DEFAULT now(),
   UNIQUE(user_id, match_id, player_id)
 );

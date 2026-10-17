@@ -26,14 +26,16 @@ interface Props {
 
 export default function PlayerCard({ player, matchId, userId }: Props) {
   const [userRating, setUserRating]     = useState<number | null>(player.user_rating);
+  const [userIsNa, setUserIsNa]         = useState<boolean>(player.user_is_na ?? false);
   const [communityAvg, setCommunityAvg] = useState<number | null>(player.community_avg);
   const [modalOpen, setModalOpen]       = useState(false);
 
   const pos      = player.position ?? "MID";
   const posStyle = POSITION_STYLES[pos] ?? POSITION_STYLES.MID;
 
-  function handleRated(_playerId: string, rating: number, newAvg: number | null) {
+  function handleRated(_playerId: string, rating: number | null, newAvg: number | null, isNa: boolean) {
     setUserRating(rating);
+    setUserIsNa(isNa);
     setCommunityAvg(newAvg);
   }
 
@@ -180,6 +182,17 @@ export default function PlayerCard({ player, matchId, userId }: Props) {
               >
                 You: {userRating.toFixed(1)}
               </span>
+            ) : userIsNa ? (
+              <span
+                className="text-[10px] font-bold px-2 py-0.5 rounded-sm tracking-wider"
+                style={{
+                  background: "rgba(255,255,255,0.10)",
+                  color: "rgba(255,255,255,0.45)",
+                  fontFamily: "var(--font-condensed)",
+                }}
+              >
+                You: N/A
+              </span>
             ) : (
               <span
                 className="text-[9px] text-white/15 tracking-wider uppercase group-hover:text-white/35 transition-colors"
@@ -198,6 +211,7 @@ export default function PlayerCard({ player, matchId, userId }: Props) {
           matchId={matchId}
           userId={userId}
           initialRating={userRating}
+          initialIsNa={userIsNa}
           initialAvg={communityAvg}
           onClose={() => setModalOpen(false)}
           onRated={handleRated}

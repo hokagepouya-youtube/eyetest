@@ -99,13 +99,13 @@ export default async function HomePage() {
     { data: managerRatingsData },
   ] = await Promise.all([
     supabase.from("match_lineups").select("*, player:players(*)").eq("match_id", match.id),
-    supabase.from("player_ratings").select("player_id, rating").eq("match_id", match.id),
+    supabase.from("player_ratings").select("player_id, rating, is_na").eq("match_id", match.id),
     supabase.from("manager_ratings").select("rating").eq("match_id", match.id).eq("manager_id", match.manager_id ?? ""),
   ]);
 
   const { data: userRatingsData } = await supabase
     .from("player_ratings")
-    .select("player_id, rating")
+    .select("player_id, rating, is_na")
     .eq("match_id", match.id)
     .eq("user_id", user.id);
 
@@ -123,6 +123,7 @@ export default async function HomePage() {
   if (playerRatingsData) {
     const grouped: Record<string, number[]> = {};
     for (const r of playerRatingsData) {
+      if (r.is_na || r.rating == null) continue;
       if (!grouped[r.player_id]) grouped[r.player_id] = [];
       grouped[r.player_id].push(Number(r.rating));
     }
@@ -132,8 +133,12 @@ export default async function HomePage() {
   }
 
   const userRatingMap: Record<string, number> = {};
+  const userNaSet = new Set<string>();
   if (userRatingsData) {
-    for (const r of userRatingsData) userRatingMap[r.player_id] = Number(r.rating);
+    for (const r of userRatingsData) {
+      if (r.is_na) userNaSet.add(r.player_id);
+      else userRatingMap[r.player_id] = Number(r.rating);
+    }
   }
 
   const managerCommunityAvg =
@@ -154,6 +159,7 @@ export default async function HomePage() {
       specific_position: l.specific_position ?? null,
       community_avg: communityAvgMap[l.player_id] ?? null,
       user_rating: userRatingMap[l.player_id] ?? null,
+      user_is_na: userNaSet.has(l.player_id),
       goals: l.goals ?? null,
       assists: l.assists ?? null,
     }));
@@ -168,6 +174,7 @@ export default async function HomePage() {
       specific_position: l.specific_position ?? null,
       community_avg: communityAvgMap[l.player_id] ?? null,
       user_rating: userRatingMap[l.player_id] ?? null,
+      user_is_na: userNaSet.has(l.player_id),
       goals: l.goals ?? null,
       assists: l.assists ?? null,
     }))

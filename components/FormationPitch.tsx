@@ -17,6 +17,7 @@ interface Props {
 
 interface PlayerState {
   userRating: number | null;
+  userIsNa?: boolean;
   communityAvg: number | null;
 }
 
@@ -71,7 +72,7 @@ export default function FormationPitch({ players, formation, matchId, userId, ma
   const [ratingStates, setRatingStates] = useState<Record<string, PlayerState>>(() => {
     const initial: Record<string, PlayerState> = {};
     for (const p of players) {
-      initial[p.id] = { userRating: p.user_rating, communityAvg: p.community_avg };
+      initial[p.id] = { userRating: p.user_rating, userIsNa: p.user_is_na ?? false, communityAvg: p.community_avg };
     }
     return initial;
   });
@@ -140,16 +141,17 @@ export default function FormationPitch({ players, formation, matchId, userId, ma
     return winners;
   })();
 
-  function handleRated(playerId: string, rating: number, newAvg: number | null) {
+  function handleRated(playerId: string, rating: number | null, newAvg: number | null, isNa: boolean) {
     setRatingStates((prev) => ({
       ...prev,
-      [playerId]: { userRating: rating, communityAvg: newAvg },
+      [playerId]: { userRating: rating, userIsNa: isNa, communityAvg: newAvg },
     }));
   }
 
   const modalState = modalPlayer
     ? (ratingStates[modalPlayer.id] ?? {
         userRating: modalPlayer.user_rating,
+        userIsNa: modalPlayer.user_is_na ?? false,
         communityAvg: modalPlayer.community_avg,
       })
     : null;
@@ -273,9 +275,10 @@ export default function FormationPitch({ players, formation, matchId, userId, ma
               {colPlayers.map((player) => {
                 const state = ratingStates[player.id] ?? {
                   userRating: player.user_rating,
+                  userIsNa: player.user_is_na ?? false,
                   communityAvg: player.community_avg,
                 };
-                const hasRated = state.userRating !== null;
+                const hasRated = state.userRating !== null || state.userIsNa === true;
                 const isMotm = motmIds.has(player.id);
                 const displayPos = player.specific_position ?? player.position;
                 const posStyle = getPositionStyle(displayPos);
@@ -327,12 +330,16 @@ export default function FormationPitch({ players, formation, matchId, userId, ma
                         <div
                           className="absolute -bottom-1 -right-1 h-6 min-w-[28px] px-1.5 rounded-full flex items-center justify-center gap-[2px] border border-black/70 text-[10px] font-bold"
                           style={{
-                            background: isMotm ? "#3b82f6" : ratingColor(state.userRating!),
-                            color: isMotm ? "#fff" : "#000",
+                            background: isMotm
+                              ? "#3b82f6"
+                              : state.userIsNa
+                              ? "rgba(255,255,255,0.15)"
+                              : ratingColor(state.userRating!),
+                            color: (isMotm || state.userIsNa) ? "#fff" : "#000",
                             fontFamily: "var(--font-condensed)",
                           }}
                         >
-                          {hasRated && state.userRating!.toFixed(1)}
+                          {hasRated && (state.userIsNa ? "N/A" : state.userRating!.toFixed(1))}
                           {isMotm && <span style={{ fontSize: "10px" }}>★</span>}
                         </div>
                       )}
@@ -443,6 +450,7 @@ export default function FormationPitch({ players, formation, matchId, userId, ma
           matchId={matchId}
           userId={userId}
           initialRating={modalState.userRating}
+          initialIsNa={modalState.userIsNa ?? false}
           initialAvg={modalState.communityAvg}
           onClose={() => setModalPlayer(null)}
           onRated={handleRated}

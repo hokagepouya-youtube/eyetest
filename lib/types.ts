@@ -80,6 +80,7 @@ export interface PlayerWithLineup extends Player {
   specific_position: string | null;
   community_avg: number | null;
   user_rating: number | null;
+  user_is_na?: boolean;
   goals: number | null;
   assists: number | null;
 }
