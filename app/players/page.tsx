@@ -38,39 +38,57 @@ export default async function PlayersPage({
     supabase.from("managers").select("*").eq("active", true),
   ]);
 
+  const MIN_MATCHES = 5;
+
   // ── Rankings: fetch all community ratings (non-N/A) ──
-  let rankedPlayers: Array<Player & { season_avg: number; matches_rated: number }> = [];
+  type RankedPlayer = Player & { season_avg: number; matches_rated: number };
+  let rankedPlayers: RankedPlayer[] = [];
+  let unqualifiedPlayers: RankedPlayer[] = [];
 
   if (isRankings && players) {
+    // Fetch match_id so we can count distinct matches per player
     const { data: allRatings } = await supabase
       .from("player_ratings")
-      .select("player_id, rating")
+      .select("player_id, match_id, rating")
       .eq("is_na", false);
 
     if (allRatings) {
-      const grouped: Record<string, number[]> = {};
+      // Group ratings by player → match → list of ratings
+      const byPlayer: Record<string, Record<string, number[]>> = {};
       for (const r of allRatings) {
         if (r.rating == null) continue;
-        if (!grouped[r.player_id]) grouped[r.player_id] = [];
-        grouped[r.player_id].push(Number(r.rating));
+        if (!byPlayer[r.player_id]) byPlayer[r.player_id] = {};
+        if (!byPlayer[r.player_id][r.match_id]) byPlayer[r.player_id][r.match_id] = [];
+        byPlayer[r.player_id][r.match_id].push(Number(r.rating));
       }
 
       const playerMap = new Map<string, Player>(
         (players as Player[]).map((p) => [p.id, p])
       );
 
-      rankedPlayers = Object.entries(grouped)
-        .map(([pid, ratings]) => {
+      const all: RankedPlayer[] = Object.entries(byPlayer)
+        .map(([pid, matchMap]) => {
           const player = playerMap.get(pid);
           if (!player) return null;
-          const avg = ratings.reduce((s, r) => s + r, 0) / ratings.length;
+
+          // Average each match first, then average those match-averages
+          const matchAvgs = Object.values(matchMap).map(
+            (ratings) => ratings.reduce((s, r) => s + r, 0) / ratings.length
+          );
+          const seasonAvg = matchAvgs.reduce((s, a) => s + a, 0) / matchAvgs.length;
+
           return {
             ...player,
-            season_avg: Math.round(avg * 10) / 10,
-            matches_rated: ratings.length,
+            season_avg: Math.round(seasonAvg * 10) / 10,
+            matches_rated: matchAvgs.length,
           };
         })
-        .filter((p): p is Player & { season_avg: number; matches_rated: number } => p !== null)
+        .filter((p): p is RankedPlayer => p !== null)
+        .sort((a, b) => b.season_avg - a.season_avg);
+
+      rankedPlayers    = all.filter((p) => p.matches_rated >= MIN_MATCHES);
+      unqualifiedPlayers = all
+        .filter((p) => p.matches_rated < MIN_MATCHES)
         .sort((a, b) => b.season_avg - a.season_avg);
     }
   }
@@ -266,6 +284,126 @@ export default async function PlayersPage({
                   </Link>
                 );
               })}
+            </div>
+          )}
+
+          {/* ── Not yet qualified ── */}
+          {unqualifiedPlayers.length > 0 && (
+            <div className="mt-10">
+              <div className="flex items-center gap-3 mb-4 pl-1">
+                <div className="w-0.5 h-4 rounded-full shrink-0" style={{ background: "rgba(255,255,255,0.15)" }} />
+                <span
+                  className="text-[10px] font-bold tracking-[0.35em] uppercase"
+                  style={{ color: "rgba(255,255,255,0.25)", fontFamily: "var(--font-condensed)" }}
+                >
+                  Not yet qualified
+                </span>
+                <div className="flex-1 h-px" style={{ background: "rgba(255,255,255,0.05)" }} />
+                <span
+                  className="text-[9px] text-white/15 tracking-widest shrink-0"
+                  style={{ fontFamily: "var(--font-condensed)" }}
+                >
+                  min. {MIN_MATCHES} matches required
+                </span>
+              </div>
+
+              <div className="space-y-2">
+                {unqualifiedPlayers.map((player) => {
+                  const posStyle = POSITION_META[player.position ?? "MID"] ?? POSITION_META.MID;
+                  return (
+                    <Link key={player.id} href={`/players/${player.id}`}>
+                      <div
+                        className="flex items-center gap-4 rounded-xl px-4 py-3 group transition-all duration-200 hover:scale-[1.01]"
+                        style={{
+                          background: "#0D0D0D",
+                          border: "1px solid rgba(255,255,255,0.04)",
+                        }}
+                      >
+                        {/* No rank number — dashes instead */}
+                        <div className="w-8 shrink-0 text-center">
+                          <span
+                            className="text-[11px]"
+                            style={{ color: "rgba(255,255,255,0.12)", fontFamily: "var(--font-condensed)" }}
+                          >
+                            —
+                          </span>
+                        </div>
+
+                        {/* Photo */}
+                        <div
+                          className="w-11 h-11 rounded-full overflow-hidden shrink-0"
+                          style={{ background: "#1A1A1A", border: "1px solid rgba(255,255,255,0.06)" }}
+                        >
+                          {player.photo_url ? (
+                            <img
+                              src={player.photo_url}
+                              alt={player.name}
+                              className="w-full h-full object-cover"
+                              style={{ objectPosition: "center 10%" }}
+                            />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center">
+                              <span
+                                className="text-white/10 text-[10px]"
+                                style={{ fontFamily: "var(--font-display)" }}
+                              >
+                                {player.squad_number ?? "?"}
+                              </span>
+                            </div>
+                          )}
+                        </div>
+
+                        {/* Name + meta */}
+                        <div className="flex-1 min-w-0">
+                          <p
+                            className="font-bold text-[13px] leading-tight tracking-[0.06em] truncate"
+                            style={{ color: "rgba(255,255,255,0.4)", fontFamily: "var(--font-condensed)" }}
+                          >
+                            {player.name.toUpperCase()}
+                          </p>
+                          <div className="flex items-center gap-2 mt-0.5">
+                            <span
+                              className="text-[9px] font-bold px-1.5 py-0.5 rounded-sm tracking-widest"
+                              style={{
+                                color: posStyle.color,
+                                background: `${posStyle.color}12`,
+                                fontFamily: "var(--font-condensed)",
+                              }}
+                            >
+                              {player.position ?? "—"}
+                            </span>
+                            <span
+                              className="text-[9px] text-white/15 tracking-wider"
+                              style={{ fontFamily: "var(--font-condensed)" }}
+                            >
+                              {player.matches_rated} / {MIN_MATCHES} matches
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Season avg — muted */}
+                        <div className="text-right shrink-0">
+                          <span
+                            className="text-3xl tabular-nums leading-none"
+                            style={{
+                              fontFamily: "var(--font-display)",
+                              color: "rgba(255,255,255,0.20)",
+                            }}
+                          >
+                            {player.season_avg.toFixed(1)}
+                          </span>
+                          <p
+                            className="text-[8px] text-white/10 tracking-widest uppercase mt-0.5"
+                            style={{ fontFamily: "var(--font-condensed)" }}
+                          >
+                            avg
+                          </p>
+                        </div>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
             </div>
           )}
         </div>
