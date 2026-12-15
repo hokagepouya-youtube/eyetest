@@ -101,7 +101,7 @@ export default function MatchHeader({ match }: Props) {
               <img
                 src="/fcb-badge.svg"
                 alt="FC Bayern München"
-                className="w-9 h-11 shrink-0"
+                className="w-[72px] h-[88px] shrink-0"
               />
               <h1
                 className="text-white text-3xl sm:text-5xl leading-none tracking-wider truncate"
@@ -149,7 +149,7 @@ export default function MatchHeader({ match }: Props) {
                 <img
                   src={match.opponent_logo_url}
                   alt={match.opponent}
-                  className="w-9 h-11 shrink-0 object-contain"
+                  className="w-[72px] h-[88px] shrink-0 object-contain"
                 />
               )}
             </div>
