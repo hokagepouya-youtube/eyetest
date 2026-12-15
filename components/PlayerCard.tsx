@@ -97,18 +97,53 @@ export default function PlayerCard({ player, matchId, userId }: Props) {
             }}
           />
 
-          {/* Sub minute — top left */}
-          {player.role === "sub_in" && player.sub_minute && (
-            <div className="absolute top-3 left-5 z-10">
-              <span
-                className="text-[9px] text-white/50 font-bold tracking-wider px-2 py-0.5 rounded"
-                style={{
-                  fontFamily: "var(--font-condensed)",
-                  background: "rgba(0,0,0,0.55)",
-                }}
-              >
-                ↑ {player.sub_minute}&apos;
-              </span>
+          {/* Top-left: sub minute + goals/assists */}
+          {((player.role === "sub_in" && player.sub_minute) || (player.goals ?? 0) > 0 || (player.assists ?? 0) > 0) && (
+            <div className="absolute top-3 left-5 z-10 flex flex-col gap-1">
+              {player.role === "sub_in" && player.sub_minute && (
+                <span
+                  className="text-[9px] text-white/50 font-bold tracking-wider px-2 py-0.5 rounded"
+                  style={{ fontFamily: "var(--font-condensed)", background: "rgba(0,0,0,0.55)" }}
+                >
+                  ↑ {player.sub_minute}&apos;
+                </span>
+              )}
+              {(player.goals ?? 0) > 0 && (
+                <div
+                  className="flex items-center gap-[3px] rounded-full"
+                  style={{
+                    height: "17px",
+                    paddingLeft: "4px",
+                    paddingRight: "5px",
+                    background: "#16a34a",
+                    border: "1.5px solid rgba(0,0,0,0.5)",
+                    boxShadow: "0 1px 6px rgba(0,0,0,0.7)",
+                  }}
+                >
+                  <img src="/goal-icon.svg" alt="goal" width={11} height={11} style={{ flexShrink: 0 }} />
+                  <span style={{ fontFamily: "var(--font-condensed)", fontSize: "9px", color: "white", fontWeight: "bold", lineHeight: 1 }}>
+                    {player.goals}
+                  </span>
+                </div>
+              )}
+              {(player.assists ?? 0) > 0 && (
+                <div
+                  className="flex items-center gap-[3px] rounded-full"
+                  style={{
+                    height: "17px",
+                    paddingLeft: "4px",
+                    paddingRight: "5px",
+                    background: "#92400e",
+                    border: "1.5px solid rgba(0,0,0,0.5)",
+                    boxShadow: "0 1px 6px rgba(0,0,0,0.7)",
+                  }}
+                >
+                  <img src="/assist-icon.svg" alt="assist" width={11} height={11} style={{ flexShrink: 0 }} />
+                  <span style={{ fontFamily: "var(--font-condensed)", fontSize: "9px", color: "white", fontWeight: "bold", lineHeight: 1 }}>
+                    {player.assists}
+                  </span>
+                </div>
+              )}
             </div>
           )}
 

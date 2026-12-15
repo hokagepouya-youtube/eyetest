@@ -46,18 +46,21 @@ export default async function PlayerDetailPage({
   const matchIds = (lineupEntries ?? []).map((l: { match_id: string }) => l.match_id);
 
   // Fetch all players' ratings for these matches — needed for community avg AND MOTM detection
+  // Exclude N/A ratings so they don't skew community averages or appear in the graph
   const { data: allMatchRatings } = matchIds.length
     ? await supabase
         .from("player_ratings")
         .select("match_id, player_id, rating")
+        .eq("is_na", false)
         .in("match_id", matchIds)
     : { data: [] };
 
   // Fetch this user's ratings for all players in these matches — needed for user avg AND personal MOTM
+  // Include is_na so we can skip N/A entries from the graph and averages
   const { data: allUserMatchRatings } = user && matchIds.length
     ? await supabase
         .from("player_ratings")
-        .select("match_id, player_id, rating")
+        .select("match_id, player_id, rating, is_na")
         .eq("user_id", user.id)
         .in("match_id", matchIds)
     : { data: [] };
@@ -95,6 +98,7 @@ export default async function PlayerDetailPage({
   if (allUserMatchRatings) {
     const grouped: Record<string, Record<string, number>> = {};
     for (const r of allUserMatchRatings) {
+      if (r.is_na) continue; // skip N/A — no point on graph, no contribution to avg
       if (!grouped[r.match_id]) grouped[r.match_id] = {};
       grouped[r.match_id][r.player_id] = Number(r.rating);
     }
