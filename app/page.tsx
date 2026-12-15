@@ -263,7 +263,7 @@ export default async function HomePage() {
                     return (
                       <div
                         key={`empty-${i}`}
-                        className="w-10 h-10 rounded-full"
+                        className="w-20 h-20 rounded-full shrink-0"
                         style={{ background: "rgba(255,255,255,0.04)", border: "1.5px solid rgba(255,255,255,0.08)" }}
                       />
                     );
@@ -273,7 +273,7 @@ export default async function HomePage() {
                   return (
                     <div
                       key={m.id}
-                      className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold"
+                      className="w-20 h-20 rounded-full flex items-center justify-center text-2xl font-bold shrink-0"
                       style={{
                         background: c.bg,
                         color: c.text,
@@ -473,7 +473,7 @@ export default async function HomePage() {
                     {/* W/D/L pill */}
                     {result && rc && (
                       <div
-                        className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0"
+                        className="w-16 h-16 rounded-full flex items-center justify-center text-xl font-bold shrink-0"
                         style={{
                           background: rc.bg,
                           color: rc.text,
