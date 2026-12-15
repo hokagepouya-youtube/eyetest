@@ -126,7 +126,7 @@ export default function Navigation() {
           {user ? (
             <>
               <span
-                className="text-[11px] text-white/20 hidden sm:block truncate max-w-[150px] tracking-wide"
+                className="text-[11px] text-white/40 hidden sm:block truncate max-w-[150px] tracking-wide"
                 style={{ fontFamily: "var(--font-condensed)" }}
               >
                 {user.email}

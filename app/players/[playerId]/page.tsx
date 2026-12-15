@@ -159,7 +159,7 @@ export default async function PlayerDetailPage({
       {/* Back */}
       <Link
         href="/players"
-        className="inline-flex items-center gap-2 text-[10px] text-white/20 hover:text-white/50 tracking-[0.35em] uppercase mb-6 transition-colors"
+        className="inline-flex items-center gap-2 text-[12px] text-white/45 hover:text-white/70 tracking-[0.25em] uppercase mb-6 transition-colors"
         style={{ fontFamily: "var(--font-condensed)" }}
       >
         ← Squad
@@ -219,7 +219,7 @@ export default async function PlayerDetailPage({
             <div className="flex items-center gap-3 mb-2">
               {player.position && (
                 <span
-                  className="text-[9px] font-bold px-2 py-0.5 rounded-sm tracking-[0.3em] uppercase"
+                  className="text-[11px] font-bold px-2 py-0.5 rounded-sm tracking-[0.3em] uppercase"
                   style={{
                     color: posColor,
                     background: `${posColor}15`,
@@ -263,8 +263,8 @@ export default async function PlayerDetailPage({
                   {starts}
                 </span>
                 <span
-                  className="text-[9px] tracking-[0.3em] uppercase"
-                  style={{ fontFamily: "var(--font-condensed)", color: "rgba(255,255,255,0.3)" }}
+                  className="text-[11px] tracking-[0.25em] uppercase"
+                  style={{ fontFamily: "var(--font-condensed)", color: "rgba(255,255,255,0.55)" }}
                 >
                   Starts
                 </span>
@@ -281,8 +281,8 @@ export default async function PlayerDetailPage({
                   {subs}
                 </span>
                 <span
-                  className="text-[9px] tracking-[0.3em] uppercase"
-                  style={{ fontFamily: "var(--font-condensed)", color: "rgba(255,255,255,0.3)" }}
+                  className="text-[11px] tracking-[0.25em] uppercase"
+                  style={{ fontFamily: "var(--font-condensed)", color: "rgba(255,255,255,0.55)" }}
                 >
                   Subs
                 </span>
@@ -299,8 +299,8 @@ export default async function PlayerDetailPage({
                   {totalGoals}
                 </span>
                 <span
-                  className="text-[9px] tracking-[0.3em] uppercase"
-                  style={{ fontFamily: "var(--font-condensed)", color: "rgba(255,255,255,0.3)" }}
+                  className="text-[11px] tracking-[0.25em] uppercase"
+                  style={{ fontFamily: "var(--font-condensed)", color: "rgba(255,255,255,0.55)" }}
                 >
                   Goals
                 </span>
@@ -317,8 +317,8 @@ export default async function PlayerDetailPage({
                   {totalAssists}
                 </span>
                 <span
-                  className="text-[9px] tracking-[0.3em] uppercase"
-                  style={{ fontFamily: "var(--font-condensed)", color: "rgba(255,255,255,0.3)" }}
+                  className="text-[11px] tracking-[0.25em] uppercase"
+                  style={{ fontFamily: "var(--font-condensed)", color: "rgba(255,255,255,0.55)" }}
                 >
                   Assists
                 </span>
@@ -336,8 +336,8 @@ export default async function PlayerDetailPage({
                       {cleanSheets}
                     </span>
                     <span
-                      className="text-[9px] tracking-[0.3em] uppercase"
-                      style={{ fontFamily: "var(--font-condensed)", color: "rgba(255,255,255,0.3)" }}
+                      className="text-[11px] tracking-[0.25em] uppercase"
+                      style={{ fontFamily: "var(--font-condensed)", color: "rgba(255,255,255,0.55)" }}
                     >
                       Clean Sh.
                     </span>

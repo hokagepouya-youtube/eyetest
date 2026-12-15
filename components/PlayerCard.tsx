@@ -165,7 +165,7 @@ export default function PlayerCard({ player, matchId, userId }: Props) {
 
           <div className="flex items-center justify-between">
             <span
-              className="text-[9px] text-white/20 tracking-[0.3em] uppercase"
+              className="text-[11px] text-white/45 tracking-[0.25em] uppercase"
               style={{ fontFamily: "var(--font-condensed)" }}
             >
               {communityAvg !== null ? "community avg" : "no ratings yet"}
@@ -195,7 +195,7 @@ export default function PlayerCard({ player, matchId, userId }: Props) {
               </span>
             ) : (
               <span
-                className="text-[9px] text-white/15 tracking-wider uppercase group-hover:text-white/35 transition-colors"
+                className="text-[11px] text-white/35 tracking-wider uppercase group-hover:text-white/55 transition-colors"
                 style={{ fontFamily: "var(--font-condensed)" }}
               >
                 {userId ? "tap to rate" : "sign in"}

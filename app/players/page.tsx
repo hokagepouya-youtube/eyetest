@@ -113,7 +113,7 @@ export default async function PlayersPage({
           </h1>
           <div className="flex-1 h-px" style={{ background: "rgba(255,255,255,0.06)" }} />
           <span
-            className="text-[9px] text-white/20 tracking-[0.35em] uppercase shrink-0"
+            className="text-[12px] text-white/50 tracking-[0.25em] uppercase shrink-0"
             style={{ fontFamily: "var(--font-condensed)" }}
           >
             {players?.length ?? 0} players
@@ -177,7 +177,7 @@ export default async function PlayersPage({
                 return (
                   <Link key={player.id} href={`/players/${player.id}`}>
                     <div
-                      className="flex items-center gap-4 rounded-xl px-4 py-3 group transition-all duration-200 hover:scale-[1.01]"
+                      className="flex items-center gap-5 rounded-xl px-5 py-4 group transition-all duration-200 hover:scale-[1.01]"
                       style={{
                         background: "#111111",
                         border: "1px solid rgba(255,255,255,0.05)",
@@ -185,10 +185,10 @@ export default async function PlayersPage({
                       }}
                     >
                       {/* Rank */}
-                      <div className="w-8 shrink-0 text-center">
+                      <div className="w-10 shrink-0 text-center">
                         {rankStyle ? (
                           <span
-                            className="inline-flex items-center justify-center w-7 h-7 rounded-full text-[11px] font-bold"
+                            className="inline-flex items-center justify-center w-9 h-9 rounded-full text-[14px] font-bold"
                             style={{
                               background: rankStyle.badge,
                               color: rankStyle.text,
@@ -199,9 +199,9 @@ export default async function PlayersPage({
                           </span>
                         ) : (
                           <span
-                            className="text-[13px] font-bold tabular-nums"
+                            className="text-[16px] font-bold tabular-nums"
                             style={{
-                              color: "rgba(255,255,255,0.20)",
+                              color: "rgba(255,255,255,0.35)",
                               fontFamily: "var(--font-condensed)",
                             }}
                           >
@@ -212,8 +212,8 @@ export default async function PlayersPage({
 
                       {/* Photo */}
                       <div
-                        className="w-11 h-11 rounded-full overflow-hidden shrink-0"
-                        style={{ background: "#1A1A1A", border: `1px solid ${posStyle.color}30` }}
+                        className="w-16 h-16 rounded-full overflow-hidden shrink-0"
+                        style={{ background: "#1A1A1A", border: `1.5px solid ${posStyle.color}40` }}
                       >
                         {player.photo_url ? (
                           <img
@@ -225,7 +225,7 @@ export default async function PlayersPage({
                         ) : (
                           <div className="w-full h-full flex items-center justify-center">
                             <span
-                              className="text-white/10 text-[10px]"
+                              className="text-white/10 text-[12px]"
                               style={{ fontFamily: "var(--font-display)" }}
                             >
                               {player.squad_number ?? "?"}
@@ -237,14 +237,14 @@ export default async function PlayersPage({
                       {/* Name + meta */}
                       <div className="flex-1 min-w-0">
                         <p
-                          className="text-white font-bold text-[13px] leading-tight tracking-[0.06em] truncate"
+                          className="text-white font-bold text-[16px] leading-tight tracking-[0.06em] truncate"
                           style={{ fontFamily: "var(--font-condensed)" }}
                         >
                           {player.name.toUpperCase()}
                         </p>
-                        <div className="flex items-center gap-2 mt-0.5">
+                        <div className="flex items-center gap-2 mt-1">
                           <span
-                            className="text-[9px] font-bold px-1.5 py-0.5 rounded-sm tracking-widest"
+                            className="text-[11px] font-bold px-2 py-0.5 rounded-sm tracking-widest"
                             style={{
                               color: posStyle.color,
                               background: `${posStyle.color}18`,
@@ -254,7 +254,7 @@ export default async function PlayersPage({
                             {player.position ?? "—"}
                           </span>
                           <span
-                            className="text-[9px] text-white/20 tracking-wider"
+                            className="text-[11px] text-white/45 tracking-wider"
                             style={{ fontFamily: "var(--font-condensed)" }}
                           >
                             {player.matches_rated} {player.matches_rated === 1 ? "match" : "matches"}
@@ -265,7 +265,7 @@ export default async function PlayersPage({
                       {/* Season avg */}
                       <div className="text-right shrink-0">
                         <span
-                          className="text-3xl tabular-nums leading-none"
+                          className="text-4xl tabular-nums leading-none"
                           style={{
                             fontFamily: "var(--font-display)",
                             color: ratingColor(player.season_avg),
@@ -274,7 +274,7 @@ export default async function PlayersPage({
                           {player.season_avg.toFixed(1)}
                         </span>
                         <p
-                          className="text-[8px] text-white/15 tracking-widest uppercase mt-0.5"
+                          className="text-[11px] text-white/40 tracking-widest uppercase mt-0.5"
                           style={{ fontFamily: "var(--font-condensed)" }}
                         >
                           avg
@@ -293,14 +293,14 @@ export default async function PlayersPage({
               <div className="flex items-center gap-3 mb-4 pl-1">
                 <div className="w-0.5 h-4 rounded-full shrink-0" style={{ background: "rgba(255,255,255,0.15)" }} />
                 <span
-                  className="text-[10px] font-bold tracking-[0.35em] uppercase"
-                  style={{ color: "rgba(255,255,255,0.25)", fontFamily: "var(--font-condensed)" }}
+                  className="text-[12px] font-bold tracking-[0.35em] uppercase"
+                  style={{ color: "rgba(255,255,255,0.45)", fontFamily: "var(--font-condensed)" }}
                 >
                   Not yet qualified
                 </span>
                 <div className="flex-1 h-px" style={{ background: "rgba(255,255,255,0.05)" }} />
                 <span
-                  className="text-[9px] text-white/15 tracking-widest shrink-0"
+                  className="text-[11px] text-white/40 tracking-widest shrink-0"
                   style={{ fontFamily: "var(--font-condensed)" }}
                 >
                   min. {MIN_MATCHES} matches required
@@ -313,17 +313,17 @@ export default async function PlayersPage({
                   return (
                     <Link key={player.id} href={`/players/${player.id}`}>
                       <div
-                        className="flex items-center gap-4 rounded-xl px-4 py-3 group transition-all duration-200 hover:scale-[1.01]"
+                        className="flex items-center gap-5 rounded-xl px-5 py-4 group transition-all duration-200 hover:scale-[1.01]"
                         style={{
                           background: "#0D0D0D",
                           border: "1px solid rgba(255,255,255,0.04)",
                         }}
                       >
                         {/* No rank number — dashes instead */}
-                        <div className="w-8 shrink-0 text-center">
+                        <div className="w-10 shrink-0 text-center">
                           <span
-                            className="text-[11px]"
-                            style={{ color: "rgba(255,255,255,0.12)", fontFamily: "var(--font-condensed)" }}
+                            className="text-[14px]"
+                            style={{ color: "rgba(255,255,255,0.18)", fontFamily: "var(--font-condensed)" }}
                           >
                             —
                           </span>
@@ -331,8 +331,8 @@ export default async function PlayersPage({
 
                         {/* Photo */}
                         <div
-                          className="w-11 h-11 rounded-full overflow-hidden shrink-0"
-                          style={{ background: "#1A1A1A", border: "1px solid rgba(255,255,255,0.06)" }}
+                          className="w-16 h-16 rounded-full overflow-hidden shrink-0"
+                          style={{ background: "#1A1A1A", border: "1px solid rgba(255,255,255,0.08)" }}
                         >
                           {player.photo_url ? (
                             <img
@@ -344,7 +344,7 @@ export default async function PlayersPage({
                           ) : (
                             <div className="w-full h-full flex items-center justify-center">
                               <span
-                                className="text-white/10 text-[10px]"
+                                className="text-white/10 text-[12px]"
                                 style={{ fontFamily: "var(--font-display)" }}
                               >
                                 {player.squad_number ?? "?"}
@@ -356,14 +356,14 @@ export default async function PlayersPage({
                         {/* Name + meta */}
                         <div className="flex-1 min-w-0">
                           <p
-                            className="font-bold text-[13px] leading-tight tracking-[0.06em] truncate"
-                            style={{ color: "rgba(255,255,255,0.4)", fontFamily: "var(--font-condensed)" }}
+                            className="font-bold text-[16px] leading-tight tracking-[0.06em] truncate"
+                            style={{ color: "rgba(255,255,255,0.45)", fontFamily: "var(--font-condensed)" }}
                           >
                             {player.name.toUpperCase()}
                           </p>
-                          <div className="flex items-center gap-2 mt-0.5">
+                          <div className="flex items-center gap-2 mt-1">
                             <span
-                              className="text-[9px] font-bold px-1.5 py-0.5 rounded-sm tracking-widest"
+                              className="text-[11px] font-bold px-2 py-0.5 rounded-sm tracking-widest"
                               style={{
                                 color: posStyle.color,
                                 background: `${posStyle.color}12`,
@@ -373,7 +373,7 @@ export default async function PlayersPage({
                               {player.position ?? "—"}
                             </span>
                             <span
-                              className="text-[9px] text-white/15 tracking-wider"
+                              className="text-[11px] text-white/35 tracking-wider"
                               style={{ fontFamily: "var(--font-condensed)" }}
                             >
                               {player.matches_rated} / {MIN_MATCHES} matches
@@ -384,16 +384,16 @@ export default async function PlayersPage({
                         {/* Season avg — muted */}
                         <div className="text-right shrink-0">
                           <span
-                            className="text-3xl tabular-nums leading-none"
+                            className="text-4xl tabular-nums leading-none"
                             style={{
                               fontFamily: "var(--font-display)",
-                              color: "rgba(255,255,255,0.20)",
+                              color: "rgba(255,255,255,0.25)",
                             }}
                           >
                             {player.season_avg.toFixed(1)}
                           </span>
                           <p
-                            className="text-[8px] text-white/10 tracking-widest uppercase mt-0.5"
+                            className="text-[11px] text-white/30 tracking-widest uppercase mt-0.5"
                             style={{ fontFamily: "var(--font-condensed)" }}
                           >
                             avg

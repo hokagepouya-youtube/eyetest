@@ -198,7 +198,7 @@ export default async function HomePage() {
             >
               <div className="absolute top-0 left-0 bottom-0 w-1" style={{ background: "#DC052D" }} />
               <p
-                className="text-[9px] text-white/30 tracking-[0.4em] uppercase mb-3"
+                className="text-[11px] text-white/55 tracking-[0.35em] uppercase mb-3"
                 style={{ fontFamily: "var(--font-condensed)" }}
               >
                 Upcoming
@@ -250,7 +250,7 @@ export default async function HomePage() {
             >
               <div className="absolute top-0 left-0 bottom-0 w-1" style={{ background: "#DC052D" }} />
               <p
-                className="text-[9px] text-white/30 tracking-[0.4em] uppercase mb-3"
+                className="text-[11px] text-white/55 tracking-[0.35em] uppercase mb-3"
                 style={{ fontFamily: "var(--font-condensed)" }}
               >
                 Form — Last {formMatches.length} {formMatches.length === 1 ? "match" : "matches"}
@@ -287,7 +287,7 @@ export default async function HomePage() {
                   );
                 })}
                 <span
-                  className="text-white/15 text-[9px] tracking-wider ml-1"
+                  className="text-white/40 text-[11px] tracking-wider ml-1"
                   style={{ fontFamily: "var(--font-condensed)" }}
                 >
                   oldest → latest
@@ -337,7 +337,7 @@ export default async function HomePage() {
             </h2>
             <div className="flex-1 h-px" style={{ background: "rgba(255,255,255,0.06)" }} />
             <span
-              className="text-[9px] text-white/20 tracking-[0.35em] uppercase shrink-0"
+              className="text-[12px] text-white/50 tracking-[0.25em] uppercase shrink-0"
               style={{ fontFamily: "var(--font-condensed)" }}
             >
               came on
@@ -386,7 +386,7 @@ export default async function HomePage() {
             </h2>
             <div className="flex-1 h-px" style={{ background: "rgba(255,255,255,0.06)" }} />
             <span
-              className="text-[9px] text-white/20 tracking-[0.35em] uppercase shrink-0"
+              className="text-[12px] text-white/50 tracking-[0.25em] uppercase shrink-0"
               style={{ fontFamily: "var(--font-condensed)" }}
             >
               click to rate
