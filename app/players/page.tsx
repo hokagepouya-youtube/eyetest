@@ -509,7 +509,7 @@ export default async function PlayersPage({
                       </div>
                       <div className="px-3 py-3">
                         <p
-                          className="text-white text-[28px] font-bold leading-tight tracking-[0.06em] truncate"
+                          className="text-white text-[20px] font-bold leading-tight tracking-[0.06em] truncate"
                           style={{ fontFamily: "var(--font-condensed)" }}
                         >
                           {player.name.toUpperCase()}
@@ -586,7 +586,7 @@ export default async function PlayersPage({
                       </div>
                       <div className="px-3 py-3">
                         <p
-                          className="text-white text-[28px] font-bold leading-tight tracking-[0.06em] truncate"
+                          className="text-white text-[20px] font-bold leading-tight tracking-[0.06em] truncate"
                           style={{ fontFamily: "var(--font-condensed)" }}
                         >
                           {manager.name.toUpperCase()}
