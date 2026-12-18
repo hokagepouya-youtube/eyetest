@@ -44,10 +44,12 @@ export default function RootLayout({
       lang="en"
       className={`${bebasNeue.variable} ${barlowCondensed.variable} ${outfit.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col" style={{ backgroundColor: "#0A0A0A", color: "#f7f7f7" }}>
+      <body className="min-h-screen flex flex-col lg:flex-row" style={{ backgroundColor: "#0A0A0A", color: "#f7f7f7" }}>
         <Navigation />
-        <main className="flex-1 max-w-6xl mx-auto w-full px-4 py-8" style={{ backgroundColor: "#0A0A0A" }}>
-          {children}
+        <main className="flex-1 min-w-0 px-4 py-8 lg:px-10 lg:py-10">
+          <div className="max-w-5xl mx-auto">
+            {children}
+          </div>
         </main>
         <Toaster theme="dark" position="bottom-right" />
       </body>

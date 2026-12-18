@@ -26,6 +26,11 @@ const RANK_STYLES: Record<number, { badge: string; text: string }> = {
 
 const MIN_MATCHES = 5;
 
+function lastName(fullName: string): string {
+  const parts = fullName.trim().split(" ");
+  return parts[parts.length - 1];
+}
+
 type RankedPlayer = Player & { season_avg: number; matches_played: number };
 
 function computeRankings(
@@ -512,7 +517,7 @@ export default async function PlayersPage({
                           className="text-white text-[20px] font-bold leading-tight tracking-[0.06em]"
                           style={{ fontFamily: "var(--font-condensed)" }}
                         >
-                          {player.name.toUpperCase()}
+                          {lastName(player.name).toUpperCase()}
                         </p>
                       </div>
                     </div>
