@@ -500,7 +500,7 @@ export default async function PlayersPage({
                           style={{
                             color: meta.color,
                             fontFamily: "var(--font-display)",
-                            fontSize: "15px",
+                            fontSize: "30px",
                             opacity: 0.6,
                           }}
                         >
@@ -509,7 +509,7 @@ export default async function PlayersPage({
                       </div>
                       <div className="px-3 py-3">
                         <p
-                          className="text-white text-[14px] font-bold leading-tight tracking-[0.06em] truncate"
+                          className="text-white text-[28px] font-bold leading-tight tracking-[0.06em] truncate"
                           style={{ fontFamily: "var(--font-condensed)" }}
                         >
                           {player.name.toUpperCase()}
@@ -578,7 +578,7 @@ export default async function PlayersPage({
                           }}
                         />
                         <div
-                          className="absolute bottom-2 left-2.5 z-10 leading-none text-[14px]"
+                          className="absolute bottom-2 left-2.5 z-10 leading-none text-[28px]"
                           style={{ color: "#C9A84C", fontFamily: "var(--font-display)", opacity: 0.6 }}
                         >
                           MGR
@@ -586,7 +586,7 @@ export default async function PlayersPage({
                       </div>
                       <div className="px-3 py-3">
                         <p
-                          className="text-white text-[14px] font-bold leading-tight tracking-[0.06em] truncate"
+                          className="text-white text-[28px] font-bold leading-tight tracking-[0.06em] truncate"
                           style={{ fontFamily: "var(--font-condensed)" }}
                         >
                           {manager.name.toUpperCase()}
