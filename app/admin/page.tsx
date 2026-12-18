@@ -48,7 +48,7 @@ export default async function AdminPage() {
       {/* Matches table */}
       <div
         className="relative rounded-xl overflow-hidden"
-        style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.06)" }}
+        style={{ background: "#1A2744", border: "1px solid rgba(255,255,255,0.08)" }}
       >
         {/* Left red stripe */}
         <div className="absolute top-0 left-0 bottom-0 w-1" style={{ background: "#DC052D" }} />

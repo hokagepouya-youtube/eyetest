@@ -101,7 +101,7 @@ export default function RatingModal({
       <div
         className="relative w-full sm:max-w-sm rounded-t-2xl sm:rounded-2xl overflow-hidden"
         style={{
-          background: "#111111",
+          background: "#1A2744",
           border: "1px solid rgba(255,255,255,0.07)",
           boxShadow: "0 -8px 60px rgba(0,0,0,0.8), 0 0 0 1px rgba(220,5,45,0.15)",
         }}
@@ -113,7 +113,7 @@ export default function RatingModal({
         />
 
         {/* Player photo */}
-        <div className="relative h-56 overflow-hidden" style={{ background: "#161616" }}>
+        <div className="relative h-56 overflow-hidden" style={{ background: "#162038" }}>
           {player.photo_url ? (
             <img
               src={player.photo_url}
@@ -135,7 +135,7 @@ export default function RatingModal({
           {/* Gradient */}
           <div
             className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none"
-            style={{ background: "linear-gradient(to top, #111111 25%, transparent)" }}
+            style={{ background: "linear-gradient(to top, #1A2744 25%, transparent)" }}
           />
 
           {/* Close */}

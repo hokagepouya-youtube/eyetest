@@ -573,8 +573,8 @@ export default function LineupPage({ params }: { params: Promise<{ matchId: stri
                 key={sub.uid}
                 className="flex flex-wrap items-center gap-3 rounded-lg px-4 py-3"
                 style={{
-                  background: "#111",
-                  border: "1px solid rgba(255,255,255,0.06)",
+                  background: "#1A2744",
+                  border: "1px solid rgba(255,255,255,0.08)",
                 }}
               >
                 {/* Player picker button */}
@@ -625,7 +625,7 @@ export default function LineupPage({ params }: { params: Promise<{ matchId: stri
                   onChange={(e) => updateSub(sub.uid, "specificPosition", e.target.value)}
                   className="px-2 py-1.5 rounded text-sm"
                   style={{
-                    background: "#1A1A1A",
+                    background: "#162038",
                     border: "1px solid rgba(255,255,255,0.1)",
                     color: sub.specificPosition ? "#f7f7f7" : "rgba(255,255,255,0.35)",
                     fontFamily: "var(--font-condensed)",
@@ -654,7 +654,7 @@ export default function LineupPage({ params }: { params: Promise<{ matchId: stri
                   onChange={(e) => updateSub(sub.uid, "subMinute", e.target.value)}
                   className="w-20 px-2 py-1.5 rounded text-sm"
                   style={{
-                    background: "#1A1A1A",
+                    background: "#162038",
                     border: "1px solid rgba(255,255,255,0.1)",
                     color: "#f7f7f7",
                     fontFamily: "var(--font-condensed)",
@@ -752,8 +752,8 @@ export default function LineupPage({ params }: { params: Promise<{ matchId: stri
                     className="grid items-center gap-3 rounded-lg px-4 py-2.5"
                     style={{
                       gridTemplateColumns: "1fr 100px 100px",
-                      background: "#111",
-                      border: "1px solid rgba(255,255,255,0.05)",
+                      background: "#1A2744",
+                      border: "1px solid rgba(255,255,255,0.08)",
                     }}
                   >
                     {/* Player */}
@@ -768,7 +768,7 @@ export default function LineupPage({ params }: { params: Promise<{ matchId: stri
                       ) : (
                         <div
                           className="w-7 h-7 rounded-full shrink-0 flex items-center justify-center"
-                          style={{ background: "#1A1A1A" }}
+                          style={{ background: "#162038" }}
                         >
                           <span className="text-white/30 text-[11px]" style={{ fontFamily: "var(--font-display)" }}>
                             {p.squad_number ?? "?"}
@@ -888,7 +888,7 @@ export default function LineupPage({ params }: { params: Promise<{ matchId: stri
               transform: "translate(-50%, -50%)",
               width: "min(420px, calc(100vw - 32px))",
               maxHeight: "78vh",
-              background: "#0F0F0F",
+              background: "#162038",
               border: "1px solid rgba(255,255,255,0.1)",
               boxShadow: "0 32px 80px rgba(0,0,0,0.85)",
             }}
@@ -960,7 +960,7 @@ export default function LineupPage({ params }: { params: Promise<{ matchId: stri
                 onChange={(e) => setPickerSearch(e.target.value)}
                 className="w-full px-3 py-2 rounded text-sm"
                 style={{
-                  background: "#1A1A1A",
+                  background: "#162038",
                   border: "1px solid rgba(255,255,255,0.1)",
                   color: "#f7f7f7",
                   fontFamily: "var(--font-condensed)",
@@ -1026,7 +1026,7 @@ export default function LineupPage({ params }: { params: Promise<{ matchId: stri
                           ) : (
                             <div
                               className="w-8 h-8 rounded-full shrink-0 flex items-center justify-center"
-                              style={{ background: "#222" }}
+                              style={{ background: "#162038" }}
                             >
                               <span
                                 className="text-white/40 text-xs"

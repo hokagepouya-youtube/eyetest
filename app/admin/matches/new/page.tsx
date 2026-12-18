@@ -69,8 +69,13 @@ export default function NewMatchPage() {
 
   return (
     <div className="max-w-lg">
-      <h1 className="text-2xl font-bold mb-6">New Match</h1>
-      <Card>
+      <h1
+        className="text-3xl text-white tracking-[0.18em] leading-none mb-6"
+        style={{ fontFamily: "var(--font-display)" }}
+      >
+        NEW MATCH
+      </h1>
+      <Card style={{ background: "#1A2744", border: "1px solid rgba(255,255,255,0.08)" }}>
         <CardHeader>
           <CardTitle>Match Details</CardTitle>
           <CardDescription>Enter the basic info, then you&apos;ll set the lineup on the next page.</CardDescription>

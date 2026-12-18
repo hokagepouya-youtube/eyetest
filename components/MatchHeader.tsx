@@ -86,14 +86,14 @@ export default function MatchHeader({ match }: Props) {
 
           {/* Bayern side */}
           <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 min-w-0">
               <img
                 src="/fcb-badge.svg"
                 alt="FC Bayern München"
                 className="w-[72px] h-[88px] shrink-0"
               />
               <h1
-                className="text-3xl sm:text-5xl leading-none tracking-wider truncate"
+                className="text-3xl sm:text-5xl leading-none tracking-wider"
                 style={{ fontFamily: "var(--font-display)", color: "#ffffff" }}
               >
                 BAYERN MÜNCHEN
