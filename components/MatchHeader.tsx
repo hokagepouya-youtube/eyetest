@@ -11,12 +11,12 @@ export default function MatchHeader({ match }: Props) {
   const loss = hasScore && match.score_for! < match.score_against!;
   const draw = hasScore && match.score_for! === match.score_against!;
 
-  const scoreColor = win ? "#4ade80" : loss ? "#f87171" : draw ? "#facc15" : "#ffffff";
+  const scoreColor = win ? "#16a34a" : loss ? "#dc2626" : draw ? "#b45309" : "#111111";
   const resultGlow = win
-    ? "rgba(74,222,128,0.10)"
+    ? "rgba(22,163,74,0.08)"
     : loss
-    ? "rgba(248,113,113,0.08)"
-    : "rgba(250,204,21,0.07)";
+    ? "rgba(220,38,38,0.07)"
+    : "rgba(180,83,9,0.06)";
 
   const dateFormatted = match.date
     ? new Date(match.date + "T00:00:00").toLocaleDateString("en-US", {
@@ -30,9 +30,9 @@ export default function MatchHeader({ match }: Props) {
   return (
     <div
       className="relative overflow-hidden rounded-xl mb-8 animate-fade-up"
-      style={{ background: "#0D0D0D", border: "1px solid rgba(255,255,255,0.05)" }}
+      style={{ background: "#FFFFFF", border: "1px solid rgba(0,0,0,0.07)", boxShadow: "0 2px 16px rgba(0,0,0,0.05)" }}
     >
-      {/* Left red stripe — the signature structural accent */}
+      {/* Left red stripe */}
       <div
         className="absolute top-0 left-0 bottom-0 w-1 z-10"
         style={{ background: "#DC052D" }}
@@ -43,7 +43,7 @@ export default function MatchHeader({ match }: Props) {
         className="absolute inset-y-0 left-0 w-2/5 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse at left center, rgba(220,5,45,0.14) 0%, transparent 65%)",
+            "radial-gradient(ellipse at left center, rgba(220,5,45,0.07) 0%, transparent 65%)",
         }}
       />
 
@@ -57,17 +57,6 @@ export default function MatchHeader({ match }: Props) {
         />
       )}
 
-      {/* Diagonal grain texture */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-[0.03]"
-        style={{
-          backgroundImage:
-            "repeating-linear-gradient(-45deg, white 0, white 1px, transparent 0, transparent 50%)",
-          backgroundSize: "6px 6px",
-        }}
-      />
-
-
       <div className="relative pl-8 pr-6 sm:pl-12 sm:pr-10 py-7">
         {/* Competition + Date */}
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-7">
@@ -80,12 +69,12 @@ export default function MatchHeader({ match }: Props) {
             </span>
           )}
           {match.competition && dateFormatted && (
-            <span className="text-white/15 text-xl">—</span>
+            <span className="text-xl" style={{ color: "rgba(0,0,0,0.15)" }}>—</span>
           )}
           {dateFormatted && (
             <span
-              className="text-white/35 text-[22px] tracking-[0.12em]"
-              style={{ fontFamily: "var(--font-condensed)" }}
+              className="text-[22px] tracking-[0.12em]"
+              style={{ color: "rgba(0,0,0,0.4)", fontFamily: "var(--font-condensed)" }}
             >
               {dateFormatted}
             </span>
@@ -104,8 +93,8 @@ export default function MatchHeader({ match }: Props) {
                 className="w-[72px] h-[88px] shrink-0"
               />
               <h1
-                className="text-white text-3xl sm:text-5xl leading-none tracking-wider truncate"
-                style={{ fontFamily: "var(--font-display)" }}
+                className="text-3xl sm:text-5xl leading-none tracking-wider truncate"
+                style={{ fontFamily: "var(--font-display)", color: "#111111" }}
               >
                 BAYERN MÜNCHEN
               </h1>
@@ -121,15 +110,14 @@ export default function MatchHeader({ match }: Props) {
                   fontFamily: "var(--font-display)",
                   fontSize: "clamp(52px, 9vw, 100px)",
                   color: scoreColor,
-                  textShadow: `0 0 40px ${scoreColor}40`,
                 }}
               >
                 {match.score_for} — {match.score_against}
               </div>
             ) : (
               <div
-                className="text-white/10 leading-none"
-                style={{ fontFamily: "var(--font-display)", fontSize: "clamp(40px, 7vw, 80px)" }}
+                className="leading-none"
+                style={{ fontFamily: "var(--font-display)", fontSize: "clamp(40px, 7vw, 80px)", color: "rgba(0,0,0,0.12)" }}
               >
                 VS
               </div>
@@ -140,8 +128,8 @@ export default function MatchHeader({ match }: Props) {
           <div className="flex-1 min-w-0 text-right">
             <div className="flex items-center justify-end gap-3">
               <h2
-                className="text-white text-3xl sm:text-5xl leading-none tracking-wider truncate"
-                style={{ fontFamily: "var(--font-display)" }}
+                className="text-3xl sm:text-5xl leading-none tracking-wider truncate"
+                style={{ fontFamily: "var(--font-display)", color: "#111111" }}
               >
                 {match.opponent.toUpperCase()}
               </h2>

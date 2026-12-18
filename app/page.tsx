@@ -69,22 +69,22 @@ export default async function HomePage() {
         {upcomingMatch && (
           <div
             className="relative overflow-hidden rounded-xl p-6 mb-8"
-            style={{ background: "#111", border: "1px solid rgba(255,255,255,0.07)" }}
+            style={{ background: "#FFFFFF", border: "1px solid rgba(0,0,0,0.07)", boxShadow: "0 2px 12px rgba(0,0,0,0.05)" }}
           >
             <div className="absolute top-0 left-0 bottom-0 w-1" style={{ background: "#DC052D" }} />
-            <p className="text-[10px] text-white/30 tracking-[0.35em] uppercase mb-2 pl-4" style={{ fontFamily: "var(--font-condensed)" }}>
+            <p className="text-[10px] tracking-[0.35em] uppercase mb-2 pl-4" style={{ color: "rgba(0,0,0,0.35)", fontFamily: "var(--font-condensed)" }}>
               Upcoming
             </p>
-            <p className="text-white text-2xl pl-4" style={{ fontFamily: "var(--font-display)", letterSpacing: "0.12em" }}>
+            <p className="text-2xl pl-4" style={{ color: "#111111", fontFamily: "var(--font-display)", letterSpacing: "0.12em" }}>
               vs {upcomingMatch.opponent.toUpperCase()}
             </p>
           </div>
         )}
         <div className="text-center py-24">
-          <p className="text-[80px] leading-none text-white/[0.06] mb-4 tracking-[0.15em]" style={{ fontFamily: "var(--font-display)" }}>
+          <p className="text-[80px] leading-none mb-4 tracking-[0.15em]" style={{ color: "rgba(0,0,0,0.06)", fontFamily: "var(--font-display)" }}>
             NO MATCHES
           </p>
-          <p className="text-white/20 text-[11px] tracking-[0.4em] uppercase" style={{ fontFamily: "var(--font-condensed)" }}>
+          <p className="text-[11px] tracking-[0.4em] uppercase" style={{ color: "rgba(0,0,0,0.25)", fontFamily: "var(--font-condensed)" }}>
             Admin hasn't entered any matches yet
           </p>
         </div>
@@ -194,12 +194,12 @@ export default async function HomePage() {
           {upcomingMatch ? (
             <div
               className="relative overflow-hidden rounded-xl px-6 py-5"
-              style={{ background: "#111", border: "1px solid rgba(255,255,255,0.07)" }}
+              style={{ background: "#FFFFFF", border: "1px solid rgba(0,0,0,0.07)", boxShadow: "0 2px 12px rgba(0,0,0,0.05)" }}
             >
               <div className="absolute top-0 left-0 bottom-0 w-1" style={{ background: "#DC052D" }} />
               <p
-                className="text-[11px] text-white/55 tracking-[0.35em] uppercase mb-3"
-                style={{ fontFamily: "var(--font-condensed)" }}
+                className="text-[11px] tracking-[0.35em] uppercase mb-3"
+                style={{ color: "rgba(0,0,0,0.4)", fontFamily: "var(--font-condensed)" }}
               >
                 Upcoming
               </p>
@@ -207,8 +207,8 @@ export default async function HomePage() {
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 leading-none">
                     <span
-                      className="text-white/50 text-2xl shrink-0"
-                      style={{ fontFamily: "var(--font-display)", letterSpacing: "0.1em" }}
+                      className="text-2xl shrink-0"
+                      style={{ color: "rgba(0,0,0,0.3)", fontFamily: "var(--font-display)", letterSpacing: "0.1em" }}
                     >
                       {upcomingMatch.home_away === "home" ? "VS" : "@"}
                     </span>
@@ -220,15 +220,15 @@ export default async function HomePage() {
                       />
                     )}
                     <span
-                      className="text-white text-2xl truncate"
-                      style={{ fontFamily: "var(--font-display)", letterSpacing: "0.1em" }}
+                      className="text-2xl truncate"
+                      style={{ color: "#111111", fontFamily: "var(--font-display)", letterSpacing: "0.1em" }}
                     >
                       {upcomingMatch.opponent.toUpperCase()}
                     </span>
                   </div>
                   <p
-                    className="text-white/35 text-[11px] mt-1 tracking-wider"
-                    style={{ fontFamily: "var(--font-condensed)" }}
+                    className="text-[11px] mt-1 tracking-wider"
+                    style={{ color: "rgba(0,0,0,0.35)", fontFamily: "var(--font-condensed)" }}
                   >
                     {upcomingMatch.competition && `${upcomingMatch.competition} · `}
                     {new Date(upcomingMatch.date + "T00:00:00").toLocaleDateString("en-US", {
@@ -246,12 +246,12 @@ export default async function HomePage() {
           {formMatches.length > 0 && (
             <div
               className="relative overflow-hidden rounded-xl px-6 py-5"
-              style={{ background: "#111", border: "1px solid rgba(255,255,255,0.07)" }}
+              style={{ background: "#FFFFFF", border: "1px solid rgba(0,0,0,0.07)", boxShadow: "0 2px 12px rgba(0,0,0,0.05)" }}
             >
               <div className="absolute top-0 left-0 bottom-0 w-1" style={{ background: "#DC052D" }} />
               <p
-                className="text-[11px] text-white/55 tracking-[0.35em] uppercase mb-3"
-                style={{ fontFamily: "var(--font-condensed)" }}
+                className="text-[11px] tracking-[0.35em] uppercase mb-3"
+                style={{ color: "rgba(0,0,0,0.4)", fontFamily: "var(--font-condensed)" }}
               >
                 Form — Last {formMatches.length} {formMatches.length === 1 ? "match" : "matches"}
               </p>
@@ -264,7 +264,7 @@ export default async function HomePage() {
                       <div
                         key={`empty-${i}`}
                         className="w-10 h-10 rounded-full"
-                        style={{ background: "rgba(255,255,255,0.04)", border: "1.5px solid rgba(255,255,255,0.08)" }}
+                        style={{ background: "rgba(0,0,0,0.05)", border: "1.5px solid rgba(0,0,0,0.09)" }}
                       />
                     );
                   }
@@ -287,8 +287,8 @@ export default async function HomePage() {
                   );
                 })}
                 <span
-                  className="text-white/40 text-[11px] tracking-wider ml-1"
-                  style={{ fontFamily: "var(--font-condensed)" }}
+                  className="text-[11px] tracking-wider ml-1"
+                  style={{ color: "rgba(0,0,0,0.3)", fontFamily: "var(--font-condensed)" }}
                 >
                   oldest → latest
                 </span>
@@ -306,12 +306,12 @@ export default async function HomePage() {
           <div className="flex items-center gap-4 mb-6">
             <div className="w-1 h-6 shrink-0" style={{ background: "#DC052D" }} />
             <h2
-              className="text-2xl text-white tracking-[0.18em] leading-none"
-              style={{ fontFamily: "var(--font-display)" }}
+              className="text-2xl tracking-[0.18em] leading-none"
+              style={{ color: "#111111", fontFamily: "var(--font-display)" }}
             >
               STARTING XI
             </h2>
-            <div className="flex-1 h-px" style={{ background: "rgba(255,255,255,0.06)" }} />
+            <div className="flex-1 h-px" style={{ background: "rgba(0,0,0,0.08)" }} />
           </div>
           <FormationPitch
             players={starters}
@@ -330,15 +330,15 @@ export default async function HomePage() {
           <div className="flex items-center gap-4 mb-6">
             <div className="w-1 h-6 shrink-0" style={{ background: "#DC052D" }} />
             <h2
-              className="text-2xl text-white tracking-[0.18em] leading-none"
-              style={{ fontFamily: "var(--font-display)" }}
+              className="text-2xl tracking-[0.18em] leading-none"
+              style={{ color: "#111111", fontFamily: "var(--font-display)" }}
             >
               SUBSTITUTES
             </h2>
-            <div className="flex-1 h-px" style={{ background: "rgba(255,255,255,0.06)" }} />
+            <div className="flex-1 h-px" style={{ background: "rgba(0,0,0,0.08)" }} />
             <span
-              className="text-[12px] text-white/50 tracking-[0.25em] uppercase shrink-0"
-              style={{ fontFamily: "var(--font-condensed)" }}
+              className="text-[12px] tracking-[0.25em] uppercase shrink-0"
+              style={{ color: "rgba(0,0,0,0.4)", fontFamily: "var(--font-condensed)" }}
             >
               came on
             </span>
@@ -359,14 +359,14 @@ export default async function HomePage() {
       {starters.length === 0 && subs.length === 0 && (
         <div className="text-center py-24 animate-fade-up">
           <p
-            className="text-[80px] leading-none text-white/[0.06] mb-4 tracking-[0.15em]"
-            style={{ fontFamily: "var(--font-display)" }}
+            className="text-[80px] leading-none mb-4 tracking-[0.15em]"
+            style={{ color: "rgba(0,0,0,0.06)", fontFamily: "var(--font-display)" }}
           >
             LINEUP TBD
           </p>
           <p
-            className="text-white/20 text-[11px] tracking-[0.4em] uppercase"
-            style={{ fontFamily: "var(--font-condensed)" }}
+            className="text-[11px] tracking-[0.4em] uppercase"
+            style={{ color: "rgba(0,0,0,0.25)", fontFamily: "var(--font-condensed)" }}
           >
             Check back after the admin enters the lineup
           </p>
@@ -379,15 +379,15 @@ export default async function HomePage() {
           <div className="flex items-center gap-4 mb-4">
             <div className="w-1 h-6 shrink-0" style={{ background: "#DC052D" }} />
             <h2
-              className="text-2xl text-white tracking-[0.18em] leading-none"
-              style={{ fontFamily: "var(--font-display)" }}
+              className="text-2xl tracking-[0.18em] leading-none"
+              style={{ color: "#111111", fontFamily: "var(--font-display)" }}
             >
               MATCH HISTORY
             </h2>
-            <div className="flex-1 h-px" style={{ background: "rgba(255,255,255,0.06)" }} />
+            <div className="flex-1 h-px" style={{ background: "rgba(0,0,0,0.08)" }} />
             <span
-              className="text-[12px] text-white/50 tracking-[0.25em] uppercase shrink-0"
-              style={{ fontFamily: "var(--font-condensed)" }}
+              className="text-[12px] tracking-[0.25em] uppercase shrink-0"
+              style={{ color: "rgba(0,0,0,0.4)", fontFamily: "var(--font-condensed)" }}
             >
               click to rate
             </span>
@@ -395,7 +395,7 @@ export default async function HomePage() {
 
           <div
             className="rounded-xl overflow-hidden"
-            style={{ background: "#111", border: "1px solid rgba(255,255,255,0.06)" }}
+            style={{ background: "#FFFFFF", border: "1px solid rgba(0,0,0,0.07)", boxShadow: "0 2px 12px rgba(0,0,0,0.05)" }}
           >
             {(historyMatches as {
               id: string;
@@ -413,7 +413,7 @@ export default async function HomePage() {
 
               return (
                 <Link key={m.id} href={`/matches/${m.id}`}>
-                  <div className="flex items-center gap-4 px-5 py-4 transition-colors border-b border-white/[0.04] last:border-0 hover:bg-white/[0.03]">
+                  <div className="flex items-center gap-4 px-5 py-4 transition-colors border-b last:border-0 hover:bg-black/[0.025]" style={{ borderColor: "rgba(0,0,0,0.05)" }}>
                     {/* Opponent badge */}
                     {m.opponent_logo_url ? (
                       <img
@@ -424,21 +424,21 @@ export default async function HomePage() {
                     ) : (
                       <div
                         className="w-7 h-7 rounded-full shrink-0"
-                        style={{ background: "rgba(255,255,255,0.06)" }}
+                        style={{ background: "rgba(0,0,0,0.07)" }}
                       />
                     )}
 
                     {/* Opponent + meta */}
                     <div className="flex-1 min-w-0">
                       <p
-                        className="text-white text-sm font-bold truncate"
-                        style={{ fontFamily: "var(--font-condensed)" }}
+                        className="text-sm font-bold truncate"
+                        style={{ color: "#111111", fontFamily: "var(--font-condensed)" }}
                       >
                         {m.home_away === "home" ? "vs" : "@"} {m.opponent}
                       </p>
                       <p
-                        className="text-white/35 text-[11px] mt-0.5"
-                        style={{ fontFamily: "var(--font-condensed)" }}
+                        className="text-[11px] mt-0.5"
+                        style={{ color: "rgba(0,0,0,0.4)", fontFamily: "var(--font-condensed)" }}
                       >
                         {m.competition && `${m.competition} · `}
                         {new Date(m.date + "T00:00:00").toLocaleDateString("en-US", {
@@ -455,7 +455,7 @@ export default async function HomePage() {
                         className="text-xl tabular-nums font-bold shrink-0"
                         style={{
                           fontFamily: "var(--font-display)",
-                          color: rc?.text ?? "#fff",
+                          color: rc?.text ?? "#111111",
                           letterSpacing: "0.05em",
                         }}
                       >
@@ -463,8 +463,8 @@ export default async function HomePage() {
                       </span>
                     ) : (
                       <span
-                        className="text-white/20 text-xs shrink-0"
-                        style={{ fontFamily: "var(--font-condensed)" }}
+                        className="text-xs shrink-0"
+                        style={{ color: "rgba(0,0,0,0.25)", fontFamily: "var(--font-condensed)" }}
                       >
                         TBD
                       </span>
@@ -485,7 +485,7 @@ export default async function HomePage() {
                       </div>
                     )}
 
-                    <span className="text-white/15 text-sm shrink-0">→</span>
+                    <span className="text-sm shrink-0" style={{ color: "rgba(0,0,0,0.2)" }}>→</span>
                   </div>
                 </Link>
               );
