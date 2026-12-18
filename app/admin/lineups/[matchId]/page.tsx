@@ -296,18 +296,18 @@ export default function LineupPage({ params }: { params: Promise<{ matchId: stri
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1
-            className="text-4xl text-white tracking-[0.12em] leading-none"
-            style={{ fontFamily: "var(--font-display)" }}
+            className="text-4xl tracking-[0.12em] leading-none"
+            style={{ fontFamily: "var(--font-display)", color: "#111111" }}
           >
             LINEUP BUILDER
           </h1>
           <p
-            className="text-white/40 text-sm mt-1"
-            style={{ fontFamily: "var(--font-condensed)" }}
+            className="text-sm mt-1"
+            style={{ fontFamily: "var(--font-condensed)", color: "rgba(0,0,0,0.45)" }}
           >
             Bayern vs {match.opponent} — {match.date}
             {match.formation && (
-              <span className="ml-3 text-white/60 font-semibold">{match.formation}</span>
+              <span className="ml-3 font-semibold" style={{ color: "rgba(0,0,0,0.6)" }}>{match.formation}</span>
             )}
           </p>
         </div>
@@ -315,8 +315,8 @@ export default function LineupPage({ params }: { params: Promise<{ matchId: stri
         <div className="flex items-center gap-4">
           <div className="text-right">
             <div
-              className="text-white/35 text-[10px] tracking-[0.25em] uppercase"
-              style={{ fontFamily: "var(--font-condensed)" }}
+              className="text-[10px] tracking-[0.25em] uppercase"
+              style={{ fontFamily: "var(--font-condensed)", color: "rgba(0,0,0,0.4)" }}
             >
               Starters / Subs
             </div>
@@ -324,11 +324,11 @@ export default function LineupPage({ params }: { params: Promise<{ matchId: stri
               className="text-xl font-bold leading-tight"
               style={{ fontFamily: "var(--font-display)", letterSpacing: "0.05em" }}
             >
-              <span style={{ color: starterCount === 11 ? "#4ade80" : "#facc15" }}>
+              <span style={{ color: starterCount === 11 ? "#16a34a" : "#ca8a04" }}>
                 {starterCount}
               </span>
-              <span className="text-white/20">/11</span>
-              <span className="text-white/35 text-base ml-2">+{subCount}</span>
+              <span style={{ color: "rgba(0,0,0,0.25)" }}>/11</span>
+              <span className="text-base ml-2" style={{ color: "rgba(0,0,0,0.4)" }}>+{subCount}</span>
             </div>
           </div>
           <button
@@ -556,8 +556,8 @@ export default function LineupPage({ params }: { params: Promise<{ matchId: stri
         <div className="flex items-center gap-3 mb-3">
           <div className="w-1 h-5 shrink-0" style={{ background: "#DC052D" }} />
           <h2
-            className="text-xl text-white tracking-[0.15em]"
-            style={{ fontFamily: "var(--font-display)" }}
+            className="text-xl tracking-[0.15em]"
+            style={{ fontFamily: "var(--font-display)", color: "#111111" }}
           >
             SUBSTITUTES
           </h2>
@@ -713,14 +713,14 @@ export default function LineupPage({ params }: { params: Promise<{ matchId: stri
             <div className="flex items-center gap-3 mb-3">
               <div className="w-1 h-5 shrink-0" style={{ background: "#DC052D" }} />
               <h2
-                className="text-xl text-white tracking-[0.15em]"
-                style={{ fontFamily: "var(--font-display)" }}
+                className="text-xl tracking-[0.15em]"
+                style={{ fontFamily: "var(--font-display)", color: "#111111" }}
               >
                 MATCH STATS
               </h2>
               <span
-                className="text-[10px] text-white/25 tracking-[0.25em] uppercase"
-                style={{ fontFamily: "var(--font-condensed)" }}
+                className="text-[10px] tracking-[0.25em] uppercase"
+                style={{ fontFamily: "var(--font-condensed)", color: "rgba(0,0,0,0.35)" }}
               >
                 goals & assists per player
               </span>
@@ -734,8 +734,8 @@ export default function LineupPage({ params }: { params: Promise<{ matchId: stri
               {["Player", "Goals", "Assists"].map((h) => (
                 <span
                   key={h}
-                  className="text-[10px] text-white/30 tracking-[0.25em] uppercase"
-                  style={{ fontFamily: "var(--font-condensed)" }}
+                  className="text-[10px] tracking-[0.25em] uppercase"
+                  style={{ fontFamily: "var(--font-condensed)", color: "rgba(0,0,0,0.35)" }}
                 >
                   {h}
                 </span>
