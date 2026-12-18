@@ -115,7 +115,7 @@ function RankingColumn({
             return (
               <Link key={player.id} href={`/players/${player.id}`}>
                 <div
-                  className="flex items-center gap-3 rounded-xl px-3 py-3 transition-all duration-200 hover:scale-[1.01]"
+                  className="flex items-center gap-4 rounded-xl px-4 py-4 transition-all duration-200 hover:scale-[1.01]"
                   style={{
                     background: "#111111",
                     border: "1px solid rgba(255,255,255,0.05)",
@@ -123,10 +123,10 @@ function RankingColumn({
                   }}
                 >
                   {/* Rank */}
-                  <div className="w-7 shrink-0 text-center">
+                  <div className="w-9 shrink-0 text-center">
                     {rankStyle ? (
                       <span
-                        className="inline-flex items-center justify-center w-6 h-6 rounded-full text-[11px] font-bold"
+                        className="inline-flex items-center justify-center w-8 h-8 rounded-full text-[13px] font-bold"
                         style={{
                           background: rankStyle.badge,
                           color: rankStyle.text,
@@ -137,7 +137,7 @@ function RankingColumn({
                       </span>
                     ) : (
                       <span
-                        className="text-[13px] font-bold tabular-nums"
+                        className="text-[16px] font-bold tabular-nums"
                         style={{ color: "rgba(255,255,255,0.35)", fontFamily: "var(--font-condensed)" }}
                       >
                         {rank}
@@ -147,7 +147,7 @@ function RankingColumn({
 
                   {/* Photo */}
                   <div
-                    className="w-10 h-10 rounded-full overflow-hidden shrink-0"
+                    className="w-14 h-14 rounded-full overflow-hidden shrink-0"
                     style={{ background: "#1A1A1A", border: `1.5px solid ${posStyle.color}40` }}
                   >
                     {player.photo_url ? (
@@ -160,7 +160,7 @@ function RankingColumn({
                     ) : (
                       <div className="w-full h-full flex items-center justify-center">
                         <span
-                          className="text-white/10 text-[10px]"
+                          className="text-white/10 text-[12px]"
                           style={{ fontFamily: "var(--font-display)" }}
                         >
                           {player.squad_number ?? "?"}
@@ -172,14 +172,14 @@ function RankingColumn({
                   {/* Name + position + matches */}
                   <div className="flex-1 min-w-0">
                     <p
-                      className="text-white font-bold text-[13px] leading-tight tracking-[0.04em] truncate"
+                      className="text-white font-bold text-[17px] leading-tight tracking-[0.04em] truncate"
                       style={{ fontFamily: "var(--font-condensed)" }}
                     >
                       {player.name.toUpperCase()}
                     </p>
-                    <div className="flex items-center gap-1.5 mt-0.5">
+                    <div className="flex items-center gap-2 mt-1">
                       <span
-                        className="text-[9px] font-bold px-1.5 py-[1px] rounded-sm tracking-widest"
+                        className="text-[11px] font-bold px-1.5 py-[1px] rounded-sm tracking-widest"
                         style={{
                           color: posStyle.color,
                           background: `${posStyle.color}18`,
@@ -189,7 +189,7 @@ function RankingColumn({
                         {player.position ?? "—"}
                       </span>
                       <span
-                        className="text-[9px] text-white/35"
+                        className="text-[12px] text-white/40"
                         style={{ fontFamily: "var(--font-condensed)" }}
                       >
                         {player.matches_played}m
@@ -200,7 +200,7 @@ function RankingColumn({
                   {/* Avg */}
                   <div className="shrink-0 text-right">
                     <span
-                      className="text-2xl tabular-nums leading-none"
+                      className="text-3xl tabular-nums leading-none"
                       style={{ fontFamily: "var(--font-display)", color: ratingColor(player.season_avg) }}
                     >
                       {player.season_avg.toFixed(1)}
@@ -231,19 +231,19 @@ function RankingColumn({
               return (
                 <Link key={player.id} href={`/players/${player.id}`}>
                   <div
-                    className="flex items-center gap-3 rounded-xl px-3 py-3 transition-all duration-200 hover:scale-[1.01]"
+                    className="flex items-center gap-4 rounded-xl px-4 py-4 transition-all duration-200 hover:scale-[1.01]"
                     style={{ background: "#0D0D0D", border: "1px solid rgba(255,255,255,0.03)" }}
                   >
-                    <div className="w-7 shrink-0 text-center">
+                    <div className="w-9 shrink-0 text-center">
                       <span
-                        className="text-[13px]"
+                        className="text-[16px]"
                         style={{ color: "rgba(255,255,255,0.18)", fontFamily: "var(--font-condensed)" }}
                       >
                         —
                       </span>
                     </div>
                     <div
-                      className="w-10 h-10 rounded-full overflow-hidden shrink-0"
+                      className="w-14 h-14 rounded-full overflow-hidden shrink-0"
                       style={{ background: "#1A1A1A", border: "1px solid rgba(255,255,255,0.08)" }}
                     >
                       {player.photo_url ? (
@@ -255,20 +255,20 @@ function RankingColumn({
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center">
-                          <span className="text-white/10 text-[10px]">{player.squad_number ?? "?"}</span>
+                          <span className="text-white/10 text-[12px]">{player.squad_number ?? "?"}</span>
                         </div>
                       )}
                     </div>
                     <div className="flex-1 min-w-0">
                       <p
-                        className="font-bold text-[13px] leading-tight tracking-[0.04em] truncate"
+                        className="font-bold text-[17px] leading-tight tracking-[0.04em] truncate"
                         style={{ color: "rgba(255,255,255,0.4)", fontFamily: "var(--font-condensed)" }}
                       >
                         {player.name.toUpperCase()}
                       </p>
-                      <div className="flex items-center gap-1.5 mt-0.5">
+                      <div className="flex items-center gap-2 mt-1">
                         <span
-                          className="text-[9px] font-bold px-1.5 py-[1px] rounded-sm"
+                          className="text-[11px] font-bold px-1.5 py-[1px] rounded-sm"
                           style={{
                             color: posStyle.color,
                             background: `${posStyle.color}12`,
@@ -277,14 +277,14 @@ function RankingColumn({
                         >
                           {player.position ?? "—"}
                         </span>
-                        <span className="text-[9px] text-white/30" style={{ fontFamily: "var(--font-condensed)" }}>
+                        <span className="text-[12px] text-white/30" style={{ fontFamily: "var(--font-condensed)" }}>
                           {player.matches_played}/{MIN_MATCHES}
                         </span>
                       </div>
                     </div>
                     <div className="shrink-0">
                       <span
-                        className="text-2xl tabular-nums leading-none"
+                        className="text-3xl tabular-nums leading-none"
                         style={{ fontFamily: "var(--font-display)", color: "rgba(255,255,255,0.22)" }}
                       >
                         {player.season_avg.toFixed(1)}
