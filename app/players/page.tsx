@@ -122,9 +122,9 @@ function RankingColumn({
                 <div
                   className="flex items-center gap-5 rounded-xl px-5 py-5 transition-all duration-200 hover:scale-[1.01]"
                   style={{
-                    background: "#FFFFFF",
-                    border: "1px solid rgba(0,0,0,0.07)",
-                    boxShadow: rank <= 3 ? `0 2px 16px rgba(0,0,0,0.07)` : "0 1px 6px rgba(0,0,0,0.04)",
+                    background: "#1A2744",
+                    border: "1px solid rgba(255,255,255,0.08)",
+                    boxShadow: rank <= 3 ? `0 4px 20px rgba(0,0,0,0.2)` : "0 2px 10px rgba(0,0,0,0.15)",
                   }}
                 >
                   {/* Rank */}
@@ -143,7 +143,7 @@ function RankingColumn({
                     ) : (
                       <span
                         className="text-[26px] font-bold tabular-nums"
-                        style={{ color: "rgba(0,0,0,0.3)", fontFamily: "var(--font-condensed)" }}
+                        style={{ color: "rgba(255,255,255,0.35)", fontFamily: "var(--font-condensed)" }}
                       >
                         {rank}
                       </span>
@@ -153,7 +153,7 @@ function RankingColumn({
                   {/* Photo */}
                   <div
                     className="w-[88px] h-[88px] rounded-full overflow-hidden shrink-0"
-                    style={{ background: "#E8E7E3", border: `2px solid ${posStyle.color}40` }}
+                    style={{ background: "#162038", border: `2px solid ${posStyle.color}40` }}
                   >
                     {player.photo_url ? (
                       <img
@@ -165,7 +165,7 @@ function RankingColumn({
                     ) : (
                       <div className="w-full h-full flex items-center justify-center">
                         <span
-                          className="text-black/15 text-[18px]"
+                          className="text-white/10 text-[18px]"
                           style={{ fontFamily: "var(--font-display)" }}
                         >
                           {player.squad_number ?? "?"}
@@ -178,7 +178,7 @@ function RankingColumn({
                   <div className="flex-1 min-w-0">
                     <p
                       className="font-bold text-[22px] leading-tight tracking-[0.03em] truncate"
-                      style={{ color: "#111111", fontFamily: "var(--font-condensed)" }}
+                      style={{ color: "#ffffff", fontFamily: "var(--font-condensed)" }}
                     >
                       {player.name.toUpperCase()}
                     </p>
@@ -187,7 +187,7 @@ function RankingColumn({
                         className="text-[13px] font-bold px-2 py-[2px] rounded-sm tracking-widest"
                         style={{
                           color: posStyle.color,
-                          background: `${posStyle.color}18`,
+                          background: `${posStyle.color}22`,
                           fontFamily: "var(--font-condensed)",
                         }}
                       >
@@ -195,7 +195,7 @@ function RankingColumn({
                       </span>
                       <span
                         className="text-[14px]"
-                        style={{ color: "rgba(0,0,0,0.4)", fontFamily: "var(--font-condensed)" }}
+                        style={{ color: "rgba(255,255,255,0.45)", fontFamily: "var(--font-condensed)" }}
                       >
                         {player.matches_played}m
                       </span>
@@ -237,7 +237,7 @@ function RankingColumn({
                 <Link key={player.id} href={`/players/${player.id}`}>
                   <div
                     className="flex items-center gap-5 rounded-xl px-5 py-5 transition-all duration-200 hover:scale-[1.01]"
-                    style={{ background: "#F9F8F5", border: "1px solid rgba(0,0,0,0.05)" }}
+                    style={{ background: "#162038", border: "1px solid rgba(255,255,255,0.06)" }}
                   >
                     <div className="w-14 shrink-0 text-center">
                       <span
@@ -249,7 +249,7 @@ function RankingColumn({
                     </div>
                     <div
                       className="w-[88px] h-[88px] rounded-full overflow-hidden shrink-0"
-                      style={{ background: "#E8E7E3", border: "1px solid rgba(0,0,0,0.07)" }}
+                      style={{ background: "#0F1A2E", border: "1px solid rgba(255,255,255,0.07)" }}
                     >
                       {player.photo_url ? (
                         <img
@@ -260,14 +260,14 @@ function RankingColumn({
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center">
-                          <span className="text-black/15 text-[18px]">{player.squad_number ?? "?"}</span>
+                          <span className="text-white/10 text-[18px]">{player.squad_number ?? "?"}</span>
                         </div>
                       )}
                     </div>
                     <div className="flex-1 min-w-0">
                       <p
                         className="font-bold text-[22px] leading-tight tracking-[0.03em] truncate"
-                        style={{ color: "rgba(0,0,0,0.35)", fontFamily: "var(--font-condensed)" }}
+                        style={{ color: "rgba(255,255,255,0.4)", fontFamily: "var(--font-condensed)" }}
                       >
                         {player.name.toUpperCase()}
                       </p>
@@ -276,13 +276,13 @@ function RankingColumn({
                           className="text-[13px] font-bold px-2 py-[2px] rounded-sm"
                           style={{
                             color: posStyle.color,
-                            background: `${posStyle.color}12`,
+                            background: `${posStyle.color}18`,
                             fontFamily: "var(--font-condensed)",
                           }}
                         >
                           {player.position ?? "—"}
                         </span>
-                        <span className="text-[14px]" style={{ color: "rgba(0,0,0,0.3)", fontFamily: "var(--font-condensed)" }}>
+                        <span className="text-[14px]" style={{ color: "rgba(255,255,255,0.35)", fontFamily: "var(--font-condensed)" }}>
                           {player.matches_played}/{MIN_MATCHES}
                         </span>
                       </div>
@@ -290,7 +290,7 @@ function RankingColumn({
                     <div className="shrink-0">
                       <span
                         className="text-5xl tabular-nums leading-none"
-                        style={{ fontFamily: "var(--font-display)", color: "rgba(0,0,0,0.2)" }}
+                        style={{ fontFamily: "var(--font-display)", color: "rgba(255,255,255,0.2)" }}
                       >
                         {player.season_avg.toFixed(1)}
                       </span>
@@ -464,9 +464,9 @@ export default async function PlayersPage({
                     <div
                       className="relative overflow-hidden rounded-xl group cursor-pointer transition-all duration-200 hover:scale-[1.02]"
                       style={{
-                        background: "#FFFFFF",
-                        border: "1px solid rgba(0,0,0,0.07)",
-                        boxShadow: "0 2px 10px rgba(0,0,0,0.05)",
+                        background: "#1A2744",
+                        border: "1px solid rgba(255,255,255,0.08)",
+                        boxShadow: "0 4px 16px rgba(0,0,0,0.2)",
                       }}
                     >
                       <div
@@ -475,7 +475,7 @@ export default async function PlayersPage({
                       />
                       <div
                         className="relative overflow-hidden"
-                        style={{ aspectRatio: "3/4", background: "#E8E7E3" }}
+                        style={{ aspectRatio: "3/4", background: "#162038" }}
                       >
                         {player.photo_url ? (
                           <img
@@ -487,7 +487,7 @@ export default async function PlayersPage({
                         ) : (
                           <div className="w-full h-full flex items-center justify-center">
                             <span
-                              className="text-black/[0.08] select-none"
+                              className="text-white/[0.05] select-none"
                               style={{ fontFamily: "var(--font-display)", fontSize: "56px" }}
                             >
                               {player.squad_number ?? "?"}
@@ -497,7 +497,7 @@ export default async function PlayersPage({
                         <div
                           className="absolute bottom-0 left-0 right-0 h-2/3 pointer-events-none"
                           style={{
-                            background: "linear-gradient(to top, #FFFFFF 15%, rgba(255,255,255,0.5) 55%, transparent)",
+                            background: "linear-gradient(to top, #1A2744 15%, rgba(26,39,68,0.5) 55%, transparent)",
                           }}
                         />
                         <div
@@ -506,7 +506,7 @@ export default async function PlayersPage({
                             color: meta.color,
                             fontFamily: "var(--font-display)",
                             fontSize: "30px",
-                            opacity: 0.5,
+                            opacity: 0.6,
                           }}
                         >
                           {player.squad_number != null ? `#${player.squad_number}` : ""}
@@ -515,7 +515,7 @@ export default async function PlayersPage({
                       <div className="px-3 py-3">
                         <p
                           className="text-[20px] font-bold leading-tight tracking-[0.06em]"
-                          style={{ color: "#111111", fontFamily: "var(--font-condensed)" }}
+                          style={{ color: "#ffffff", fontFamily: "var(--font-condensed)" }}
                         >
                           {lastName(player.name).toUpperCase()}
                         </p>
@@ -546,9 +546,9 @@ export default async function PlayersPage({
                     <div
                       className="relative overflow-hidden rounded-xl group cursor-pointer transition-all duration-200 hover:scale-[1.02]"
                       style={{
-                        background: "#FFFFFF",
-                        border: "1px solid rgba(0,0,0,0.07)",
-                        boxShadow: "0 2px 10px rgba(0,0,0,0.05)",
+                        background: "#1A2744",
+                        border: "1px solid rgba(255,255,255,0.08)",
+                        boxShadow: "0 4px 16px rgba(0,0,0,0.2)",
                       }}
                     >
                       <div
@@ -557,7 +557,7 @@ export default async function PlayersPage({
                       />
                       <div
                         className="relative overflow-hidden"
-                        style={{ aspectRatio: "3/4", background: "#E8E7E3" }}
+                        style={{ aspectRatio: "3/4", background: "#162038" }}
                       >
                         {manager.photo_url ? (
                           <img
@@ -579,7 +579,7 @@ export default async function PlayersPage({
                         <div
                           className="absolute bottom-0 left-0 right-0 h-2/3 pointer-events-none"
                           style={{
-                            background: "linear-gradient(to top, #FFFFFF 15%, rgba(255,255,255,0.5) 55%, transparent)",
+                            background: "linear-gradient(to top, #1A2744 15%, rgba(26,39,68,0.5) 55%, transparent)",
                           }}
                         />
                         <div
@@ -592,7 +592,7 @@ export default async function PlayersPage({
                       <div className="px-3 py-3">
                         <p
                           className="text-[20px] font-bold leading-tight tracking-[0.06em]"
-                          style={{ color: "#111111", fontFamily: "var(--font-condensed)" }}
+                          style={{ color: "#ffffff", fontFamily: "var(--font-condensed)" }}
                         >
                           {manager.name.toUpperCase()}
                         </p>

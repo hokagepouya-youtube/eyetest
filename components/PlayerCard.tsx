@@ -45,11 +45,11 @@ export default function PlayerCard({ player, matchId, userId }: Props) {
         onClick={() => setModalOpen(true)}
         className="relative overflow-hidden rounded-xl group text-left w-full cursor-pointer transition-transform duration-200 hover:scale-[1.02]"
         style={{
-          background: "#FFFFFF",
-          border: "1px solid rgba(0,0,0,0.07)",
+          background: "#1A2744",
+          border: "1px solid rgba(255,255,255,0.08)",
           boxShadow: userRating !== null
-            ? "0 0 0 1px rgba(220,5,45,0.3), 0 4px 20px rgba(0,0,0,0.08)"
-            : "0 2px 12px rgba(0,0,0,0.06)",
+            ? "0 0 0 1px rgba(220,5,45,0.4), 0 4px 24px rgba(0,0,0,0.25)"
+            : "0 4px 20px rgba(0,0,0,0.18)",
         }}
       >
         {/* Left red stripe */}
@@ -67,7 +67,7 @@ export default function PlayerCard({ player, matchId, userId }: Props) {
         {/* Photo */}
         <div
           className="relative overflow-hidden"
-          style={{ height: "220px", background: "#E8E7E3" }}
+          style={{ height: "220px", background: "#162038" }}
         >
           {player.photo_url ? (
             <img
@@ -80,7 +80,7 @@ export default function PlayerCard({ player, matchId, userId }: Props) {
           ) : (
             <div className="w-full h-full flex items-center justify-center">
               <span
-                className="select-none text-black/[0.08]"
+                className="select-none text-white/[0.05]"
                 style={{ fontFamily: "var(--font-display)", fontSize: "90px" }}
               >
                 {player.squad_number ?? "?"}
@@ -93,7 +93,7 @@ export default function PlayerCard({ player, matchId, userId }: Props) {
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                "linear-gradient(to top, #FFFFFF 0%, rgba(255,255,255,0.65) 40%, transparent 75%)",
+                "linear-gradient(to top, #1A2744 0%, rgba(26,39,68,0.65) 40%, transparent 75%)",
             }}
           />
 
@@ -181,7 +181,7 @@ export default function PlayerCard({ player, matchId, userId }: Props) {
           {/* Squad number — bottom left */}
           {player.squad_number && (
             <div
-              className="absolute bottom-[14px] left-5 z-10 leading-none text-black/25"
+              className="absolute bottom-[14px] left-5 z-10 leading-none text-white/20"
               style={{ fontFamily: "var(--font-display)", fontSize: "12px" }}
             >
               #{player.squad_number}
@@ -193,7 +193,7 @@ export default function PlayerCard({ player, matchId, userId }: Props) {
         <div className="pl-5 pr-4 pt-3 pb-4">
           <p
             className="font-bold text-[13px] leading-tight tracking-[0.08em] truncate mb-2"
-            style={{ color: "#111111", fontFamily: "var(--font-condensed)" }}
+            style={{ color: "#ffffff", fontFamily: "var(--font-condensed)" }}
           >
             {player.name.toUpperCase()}
           </p>
@@ -201,7 +201,7 @@ export default function PlayerCard({ player, matchId, userId }: Props) {
           <div className="flex items-center justify-between">
             <span
               className="text-[11px] tracking-[0.25em] uppercase"
-              style={{ color: "rgba(0,0,0,0.4)", fontFamily: "var(--font-condensed)" }}
+              style={{ color: "rgba(255,255,255,0.45)", fontFamily: "var(--font-condensed)" }}
             >
               {communityAvg !== null ? "community avg" : "no ratings yet"}
             </span>
@@ -221,8 +221,8 @@ export default function PlayerCard({ player, matchId, userId }: Props) {
               <span
                 className="text-[10px] font-bold px-2 py-0.5 rounded-sm tracking-wider"
                 style={{
-                  background: "rgba(0,0,0,0.07)",
-                  color: "rgba(0,0,0,0.4)",
+                  background: "rgba(255,255,255,0.10)",
+                  color: "rgba(255,255,255,0.45)",
                   fontFamily: "var(--font-condensed)",
                 }}
               >
@@ -231,7 +231,7 @@ export default function PlayerCard({ player, matchId, userId }: Props) {
             ) : (
               <span
                 className="text-[11px] tracking-wider uppercase transition-colors"
-                style={{ color: "rgba(0,0,0,0.3)", fontFamily: "var(--font-condensed)" }}
+                style={{ color: "rgba(255,255,255,0.35)", fontFamily: "var(--font-condensed)" }}
               >
                 {userId ? "tap to rate" : "sign in"}
               </span>

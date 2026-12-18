@@ -11,12 +11,12 @@ export default function MatchHeader({ match }: Props) {
   const loss = hasScore && match.score_for! < match.score_against!;
   const draw = hasScore && match.score_for! === match.score_against!;
 
-  const scoreColor = win ? "#16a34a" : loss ? "#dc2626" : draw ? "#b45309" : "#111111";
+  const scoreColor = win ? "#4ade80" : loss ? "#f87171" : draw ? "#facc15" : "#ffffff";
   const resultGlow = win
-    ? "rgba(22,163,74,0.08)"
+    ? "rgba(74,222,128,0.12)"
     : loss
-    ? "rgba(220,38,38,0.07)"
-    : "rgba(180,83,9,0.06)";
+    ? "rgba(248,113,113,0.10)"
+    : "rgba(250,204,21,0.08)";
 
   const dateFormatted = match.date
     ? new Date(match.date + "T00:00:00").toLocaleDateString("en-US", {
@@ -30,7 +30,7 @@ export default function MatchHeader({ match }: Props) {
   return (
     <div
       className="relative overflow-hidden rounded-xl mb-8 animate-fade-up"
-      style={{ background: "#FFFFFF", border: "1px solid rgba(0,0,0,0.07)", boxShadow: "0 2px 16px rgba(0,0,0,0.05)" }}
+      style={{ background: "#1A2744", border: "1px solid rgba(255,255,255,0.08)", boxShadow: "0 4px 24px rgba(0,0,0,0.2)" }}
     >
       {/* Left red stripe */}
       <div
@@ -69,12 +69,12 @@ export default function MatchHeader({ match }: Props) {
             </span>
           )}
           {match.competition && dateFormatted && (
-            <span className="text-xl" style={{ color: "rgba(0,0,0,0.15)" }}>—</span>
+            <span className="text-xl" style={{ color: "rgba(255,255,255,0.2)" }}>—</span>
           )}
           {dateFormatted && (
             <span
               className="text-[22px] tracking-[0.12em]"
-              style={{ color: "rgba(0,0,0,0.4)", fontFamily: "var(--font-condensed)" }}
+              style={{ color: "rgba(255,255,255,0.45)", fontFamily: "var(--font-condensed)" }}
             >
               {dateFormatted}
             </span>
@@ -94,7 +94,7 @@ export default function MatchHeader({ match }: Props) {
               />
               <h1
                 className="text-3xl sm:text-5xl leading-none tracking-wider truncate"
-                style={{ fontFamily: "var(--font-display)", color: "#111111" }}
+                style={{ fontFamily: "var(--font-display)", color: "#ffffff" }}
               >
                 BAYERN MÜNCHEN
               </h1>
@@ -117,7 +117,7 @@ export default function MatchHeader({ match }: Props) {
             ) : (
               <div
                 className="leading-none"
-                style={{ fontFamily: "var(--font-display)", fontSize: "clamp(40px, 7vw, 80px)", color: "rgba(0,0,0,0.12)" }}
+                style={{ fontFamily: "var(--font-display)", fontSize: "clamp(40px, 7vw, 80px)", color: "rgba(255,255,255,0.15)" }}
               >
                 VS
               </div>
@@ -129,7 +129,7 @@ export default function MatchHeader({ match }: Props) {
             <div className="flex items-center justify-end gap-3">
               <h2
                 className="text-3xl sm:text-5xl leading-none tracking-wider truncate"
-                style={{ fontFamily: "var(--font-display)", color: "#111111" }}
+                style={{ fontFamily: "var(--font-display)", color: "#ffffff" }}
               >
                 {match.opponent.toUpperCase()}
               </h2>
