@@ -26,11 +26,12 @@ const RANK_STYLES: Record<number, { badge: string; text: string }> = {
 
 const MIN_MATCHES = 5;
 
-type RankedPlayer = Player & { season_avg: number; matches_rated: number };
+type RankedPlayer = Player & { season_avg: number; matches_played: number };
 
 function computeRankings(
   ratings: { player_id: string; match_id: string; rating: number | null }[] | null,
-  playerMap: Map<string, Player>
+  playerMap: Map<string, Player>,
+  appearancesMap: Record<string, number>
 ): { qualified: RankedPlayer[]; unqualified: RankedPlayer[] } {
   if (!ratings || ratings.length === 0) return { qualified: [], unqualified: [] };
 
@@ -53,16 +54,16 @@ function computeRankings(
       return {
         ...player,
         season_avg: Math.round(seasonAvg * 10) / 10,
-        matches_rated: matchAvgs.length,
+        matches_played: appearancesMap[pid] ?? matchAvgs.length,
       };
     })
     .filter((p): p is RankedPlayer => p !== null)
     .sort((a, b) => b.season_avg - a.season_avg);
 
   return {
-    qualified: all.filter((p) => p.matches_rated >= MIN_MATCHES),
+    qualified: all.filter((p) => p.matches_played >= MIN_MATCHES),
     unqualified: all
-      .filter((p) => p.matches_rated < MIN_MATCHES)
+      .filter((p) => p.matches_played < MIN_MATCHES)
       .sort((a, b) => b.season_avg - a.season_avg),
   };
 }
@@ -191,7 +192,7 @@ function RankingColumn({
                         className="text-[9px] text-white/35"
                         style={{ fontFamily: "var(--font-condensed)" }}
                       >
-                        {player.matches_rated}m
+                        {player.matches_played}m
                       </span>
                     </div>
                   </div>
@@ -277,7 +278,7 @@ function RankingColumn({
                           {player.position ?? "—"}
                         </span>
                         <span className="text-[9px] text-white/30" style={{ fontFamily: "var(--font-condensed)" }}>
-                          {player.matches_rated}/{MIN_MATCHES}
+                          {player.matches_played}/{MIN_MATCHES}
                         </span>
                       </div>
                     </div>
@@ -326,8 +327,8 @@ export default async function PlayersPage({
       (players as Player[]).map((p) => [p.id, p])
     );
 
-    // Fetch community ratings + user's personal ratings in parallel
-    const [{ data: communityRatings }, { data: userRatings }] = await Promise.all([
+    // Fetch ratings + lineup appearances all in parallel
+    const [{ data: communityRatings }, { data: userRatings }, { data: lineupData }] = await Promise.all([
       supabase
         .from("player_ratings")
         .select("player_id, match_id, rating")
@@ -339,13 +340,23 @@ export default async function PlayersPage({
             .eq("user_id", user.id)
             .eq("is_na", false)
         : Promise.resolve({ data: [] as { player_id: string; match_id: string; rating: number | null }[] }),
+      supabase
+        .from("match_lineups")
+        .select("player_id")
+        .neq("role", "unused"),
     ]);
 
-    const community = computeRankings(communityRatings, playerMap);
+    // Build appearances map: player_id → starts + sub appearances
+    const appearancesMap: Record<string, number> = {};
+    for (const l of lineupData ?? []) {
+      appearancesMap[l.player_id] = (appearancesMap[l.player_id] ?? 0) + 1;
+    }
+
+    const community = computeRankings(communityRatings, playerMap, appearancesMap);
     communityQualified = community.qualified;
     communityUnqualified = community.unqualified;
 
-    const personal = computeRankings(userRatings, playerMap);
+    const personal = computeRankings(userRatings, playerMap, appearancesMap);
     personalQualified = personal.qualified;
     personalUnqualified = personal.unqualified;
   }
