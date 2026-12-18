@@ -114,21 +114,12 @@ export default function Navigation() {
         style={{ background: "#DC052D", borderRight: "1px solid rgba(0,0,0,0.2)" }}
       >
         {/* Logo */}
-        <Link href="/" className="flex flex-col px-5 pt-7 pb-5">
-          <div className="flex items-center gap-3">
-            <img src="/EyeTest.png" alt="EyeTest" className="h-14 w-auto object-contain shrink-0" />
-            <span
-              className="text-[40px] text-white tracking-[0.18em] leading-none"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              EYE<span style={{ color: "rgba(255,255,255,0.5)", margin: "0 2px" }}>·</span>TEST
-            </span>
-          </div>
+        <Link href="/" className="flex items-center px-5 pt-7 pb-5">
           <span
-            className="text-[9px] tracking-[0.3em] uppercase mt-2 pl-[72px]"
-            style={{ color: "rgba(255,255,255,0.7)", fontFamily: "var(--font-condensed)" }}
+            className="text-[40px] text-white tracking-[0.18em] leading-none"
+            style={{ fontFamily: "var(--font-display)" }}
           >
-            Bayern Ratings
+            EYE<span style={{ color: "rgba(255,255,255,0.5)", margin: "0 2px" }}>·</span>TEST
           </span>
         </Link>
 
