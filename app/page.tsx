@@ -72,7 +72,7 @@ export default async function HomePage() {
             style={{ background: "#1A2744", border: "1px solid rgba(255,255,255,0.08)", boxShadow: "0 4px 20px rgba(0,0,0,0.18)" }}
           >
             <div className="absolute top-0 left-0 bottom-0 w-1" style={{ background: "#DC052D" }} />
-            <p className="text-[10px] tracking-[0.35em] uppercase mb-2 pl-4" style={{ color: "rgba(255,255,255,0.5)", fontFamily: "var(--font-condensed)" }}>
+            <p className="text-[10px] tracking-[0.35em] uppercase mb-2 pl-4" style={{ color: "#ffffff", fontFamily: "var(--font-condensed)" }}>
               Upcoming
             </p>
             <p className="text-2xl pl-4" style={{ color: "#ffffff", fontFamily: "var(--font-display)", letterSpacing: "0.12em" }}>
@@ -199,7 +199,7 @@ export default async function HomePage() {
               <div className="absolute top-0 left-0 bottom-0 w-1" style={{ background: "#DC052D" }} />
               <p
                 className="text-[11px] tracking-[0.35em] uppercase mb-3"
-                style={{ color: "rgba(255,255,255,0.5)", fontFamily: "var(--font-condensed)" }}
+                style={{ color: "#ffffff", fontFamily: "var(--font-condensed)" }}
               >
                 Upcoming
               </p>
@@ -208,7 +208,7 @@ export default async function HomePage() {
                   <div className="flex items-center gap-2 leading-none">
                     <span
                       className="text-2xl shrink-0"
-                      style={{ color: "rgba(255,255,255,0.4)", fontFamily: "var(--font-display)", letterSpacing: "0.1em" }}
+                      style={{ color: "#ffffff", fontFamily: "var(--font-display)", letterSpacing: "0.1em" }}
                     >
                       {upcomingMatch.home_away === "home" ? "VS" : "@"}
                     </span>
@@ -228,7 +228,7 @@ export default async function HomePage() {
                   </div>
                   <p
                     className="text-[11px] mt-1 tracking-wider"
-                    style={{ color: "rgba(255,255,255,0.45)", fontFamily: "var(--font-condensed)" }}
+                    style={{ color: "#ffffff", fontFamily: "var(--font-condensed)" }}
                   >
                     {upcomingMatch.competition && `${upcomingMatch.competition} · `}
                     {new Date(upcomingMatch.date + "T00:00:00").toLocaleDateString("en-US", {
@@ -251,7 +251,7 @@ export default async function HomePage() {
               <div className="absolute top-0 left-0 bottom-0 w-1" style={{ background: "#DC052D" }} />
               <p
                 className="text-[11px] tracking-[0.35em] uppercase mb-3"
-                style={{ color: "rgba(255,255,255,0.5)", fontFamily: "var(--font-condensed)" }}
+                style={{ color: "#ffffff", fontFamily: "var(--font-condensed)" }}
               >
                 Form — Last {formMatches.length} {formMatches.length === 1 ? "match" : "matches"}
               </p>
@@ -288,7 +288,7 @@ export default async function HomePage() {
                 })}
                 <span
                   className="text-[11px] tracking-wider ml-1"
-                  style={{ color: "rgba(255,255,255,0.4)", fontFamily: "var(--font-condensed)" }}
+                  style={{ color: "#ffffff", fontFamily: "var(--font-condensed)" }}
                 >
                   oldest → latest
                 </span>
