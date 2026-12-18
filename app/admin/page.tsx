@@ -19,14 +19,14 @@ export default async function AdminPage() {
           <div className="w-1 h-8 shrink-0" style={{ background: "#DC052D" }} />
           <div>
             <h1
-              className="text-3xl text-white tracking-[0.18em] leading-none"
-              style={{ fontFamily: "var(--font-display)" }}
+              className="text-3xl tracking-[0.18em] leading-none"
+              style={{ fontFamily: "var(--font-display)", color: "#111111" }}
             >
               ADMIN
             </h1>
             <p
-              className="text-white/20 text-[10px] tracking-[0.3em] uppercase mt-1"
-              style={{ fontFamily: "var(--font-condensed)" }}
+              className="text-[10px] tracking-[0.3em] uppercase mt-1"
+              style={{ fontFamily: "var(--font-condensed)", color: "rgba(0,0,0,0.4)" }}
             >
               Manage matches and lineups
             </p>
