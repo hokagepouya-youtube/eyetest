@@ -111,7 +111,7 @@ export default function Navigation() {
       {/* ── Desktop sidebar ─────────────────────────────── */}
       <aside
         className="hidden lg:flex flex-col w-56 shrink-0 sticky top-0 h-screen"
-        style={{ background: "#0D0D0D", borderRight: "1px solid rgba(255,255,255,0.07)" }}
+        style={{ background: "#DC052D", borderRight: "1px solid rgba(0,0,0,0.2)" }}
       >
         {/* Logo */}
         <Link href="/" className="flex flex-col px-5 pt-7 pb-5">
@@ -121,18 +121,18 @@ export default function Navigation() {
               className="text-[20px] text-white tracking-[0.18em] leading-none"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              EYE<span style={{ color: "#DC052D", margin: "0 2px" }}>·</span>TEST
+              EYE<span style={{ color: "rgba(255,255,255,0.5)", margin: "0 2px" }}>·</span>TEST
             </span>
           </div>
           <span
-            className="text-[9px] text-white/20 tracking-[0.3em] uppercase mt-2 pl-9"
-            style={{ fontFamily: "var(--font-condensed)" }}
+            className="text-[9px] tracking-[0.3em] uppercase mt-2 pl-9"
+            style={{ color: "rgba(255,255,255,0.55)", fontFamily: "var(--font-condensed)" }}
           >
             Bayern Ratings
           </span>
         </Link>
 
-        <div className="mx-5 mb-4" style={{ height: "1px", background: "rgba(255,255,255,0.06)" }} />
+        <div className="mx-5 mb-4" style={{ height: "1px", background: "rgba(255,255,255,0.2)" }} />
 
         {/* Nav links */}
         <nav className="flex-1 px-3 space-y-1">
@@ -145,9 +145,9 @@ export default function Navigation() {
                   href={link.href}
                   className="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-150"
                   style={{
-                    background: active ? "rgba(220,5,45,0.12)" : "transparent",
-                    color: active ? "#ffffff" : "rgba(255,255,255,0.4)",
-                    border: active ? "1px solid rgba(220,5,45,0.22)" : "1px solid transparent",
+                    background: active ? "rgba(0,0,0,0.18)" : "transparent",
+                    color: active ? "#ffffff" : "rgba(255,255,255,0.65)",
+                    border: active ? "1px solid rgba(0,0,0,0.15)" : "1px solid transparent",
                   }}
                 >
                   {link.icon}
@@ -158,7 +158,7 @@ export default function Navigation() {
                     {link.label}
                   </span>
                   {active && (
-                    <div className="ml-auto w-1 h-4 rounded-full" style={{ background: "#DC052D" }} />
+                    <div className="ml-auto w-1 h-4 rounded-full" style={{ background: "rgba(255,255,255,0.7)" }} />
                   )}
                 </Link>
               );
@@ -168,14 +168,14 @@ export default function Navigation() {
               <Link
                 href="/auth/login"
                 className="flex items-center px-4 py-3 rounded-xl text-[12px] font-bold tracking-[0.18em] uppercase transition-all"
-                style={{ color: "rgba(255,255,255,0.4)", fontFamily: "var(--font-condensed)" }}
+                style={{ color: "rgba(255,255,255,0.65)", fontFamily: "var(--font-condensed)" }}
               >
                 Login
               </Link>
               <Link
                 href="/auth/register"
                 className="flex items-center justify-center px-4 py-3 rounded-xl text-[12px] font-bold tracking-[0.18em] uppercase"
-                style={{ background: "#DC052D", color: "#fff", fontFamily: "var(--font-condensed)" }}
+                style={{ background: "rgba(0,0,0,0.2)", color: "#fff", fontFamily: "var(--font-condensed)" }}
               >
                 Join
               </Link>
@@ -185,11 +185,11 @@ export default function Navigation() {
 
         {/* User section */}
         {user && (
-          <div className="p-4" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+          <div className="p-4" style={{ borderTop: "1px solid rgba(255,255,255,0.2)" }}>
             <div className="flex items-center gap-3 px-2 mb-3">
               <div
                 className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold shrink-0"
-                style={{ background: "#DC052D", color: "#fff", fontFamily: "var(--font-condensed)" }}
+                style={{ background: "rgba(0,0,0,0.25)", color: "#fff", fontFamily: "var(--font-condensed)" }}
               >
                 {initials}
               </div>
@@ -201,8 +201,8 @@ export default function Navigation() {
                   {name}
                 </p>
                 <p
-                  className="text-white/35 text-[10px] truncate"
-                  style={{ fontFamily: "var(--font-condensed)" }}
+                  className="text-[10px] truncate"
+                  style={{ color: "rgba(255,255,255,0.6)", fontFamily: "var(--font-condensed)" }}
                 >
                   {user.email}
                 </p>
@@ -210,8 +210,8 @@ export default function Navigation() {
             </div>
             <button
               onClick={handleSignOut}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl w-full transition-all duration-150 hover:bg-white/[0.04]"
-              style={{ color: "rgba(255,255,255,0.35)", fontFamily: "var(--font-condensed)" }}
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl w-full transition-all duration-150 hover:bg-black/10"
+              style={{ color: "rgba(255,255,255,0.65)", fontFamily: "var(--font-condensed)" }}
             >
               <SignOutIcon />
               <span className="text-[11px] font-bold tracking-[0.18em] uppercase">Sign Out</span>
